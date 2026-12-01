@@ -1,101 +1,63 @@
-# Hi, I'm Kyrillos Kamal 
+# Kyrillos Kamal
 
-### Network Security | IT Infrastructure | Offensive Security
+### Blue Team | SOC Operations | Network Security
 
-Bridging IT infrastructure and network security experience with hands-on offensive-security learning. **4+ years** across network administration, systems support, and firewall management, with practical security labs and research. 
+IT and Network Security professional with experience in network administration, infrastructure operations, and firewall management. Developing toward Blue Team and SOC Analyst L1 roles through structured defensive-security study and a public technical learning journal.
 
----
+**Professional focus:** Security Operations · SOC L1 · Network Security · IT Infrastructure
 
-## TryHackMe Profile
-
-<p align="center">
-  <a href="https://tryhackme.com/p/Hackth3Path">
-    <img src="https://img.shields.io/badge/TryHackMe-Hackth3Path-red?style=for-the-badge&logo=tryhackme&logoColor=white" alt="TryHackMe Profile" />
-  </a>
-</p>
-
-Current rank, level, completed rooms, streak, and badges can change. Visit the official profile for current figures rather than relying on a manually maintained README snapshot.
-
-### Selected Badges
-
-See the [official TryHackMe profile](https://tryhackme.com/p/Hackth3Path) for the current badge collection and status.
+**Location:** Cairo, Egypt
 
 ---
 
-## R&D Labs & Security Research
+## Blue Team Learning
 
-*   **MITM Attack Research — Browsec VPN:** Identified and documented a real-world MITM attack by a malicious browser extension rewriting GitHub CDN URLs. Performed deep traffic analysis using Wireshark to confirm URL hijacking and published a full technical writeup with IOCs and remediation strategies. [Read the Writeup](https://github.com/KyrilosKamal/Security-WriteUps)
-*   **NetMon — Network Monitoring Desktop App:** Built a cross-platform network monitoring desktop app (Python, PySide6) with real-time bandwidth tracking, live connection table with process/PID resolution, and integrated speed test. Published to Arch Linux AUR (netmon-gui). [View Repository](https://github.com/KyrilosKamal/NetMon)
+My defensive-security learning progress is documented in [Blue-Team-Studies](https://github.com/KyrilosKamal/Blue-Team-Studies).
 
----
+| Area | Current status |
+|---|---|
+| Blue Team fundamentals | Study notes completed |
+| SOC team operations, alert triage and metrics | Study notes completed |
+| Windows security monitoring | Planned practical track |
+| Detection engineering | Planned practical track |
 
-## Security Writeups & CTF Walkthroughs
+Completed notes are not represented as production SOC experience or validated detections. Practical work will be linked as it is completed and documented.
 
-*   **TryHackMe: Recruit Walkthrough** - Web exploitation room focusing on Path Traversal and SQL Injection. Covered manual and automated SQLi exploitation using SQLMAP. [Read Writeup](https://github.com/KyrilosKamal/Security-WriteUps-/blob/main/Recruit-TryHackMe-Writeup.md)
-*   **TryHackMe: Brr — ScadaBR Writeup** - OT/ICS challenge involving a SCADA box. Exploited a ScadaBR login page and default Modbus FC03 configuration to gain access to the industrial control system. [Read Writeup](https://github.com/KyrilosKamal/Security-WriteUps-/blob/main/Brr-Writeup-room)
-*   **Cracking SMB Wide Open — Brute Force with Metasploit** - Detailed walkthrough of SMB brute-forcing on TryHackMe. Used Metasploit's smb_login module with a wordlist to crack credentials and gain unauthorized access. [Read Writeup](https://kirll0s.medium.com/cracking-smb-wide-open-brute-force-with-metasploit-on-tryhackme-f71258db3be8)
-*   **PortSwigger Lab: SQL Injection with Filter Bypass via XML Encoding** - Solved the Practitioner-level SQL injection lab by obfuscating the malicious payload using XML entity encoding (via Hackvertor) to bypass the WAF. [Read Writeup](https://kirll0s.medium.com/portswigger-lab-writeup-sql-injection-with-filter-bypass-via-xml-encoding-7e1436358462)
+## Infrastructure & Network Security Experience
 
----
+- Network administration, TCP/IP, VLANs, routing and switching.
+- Firewall administration and troubleshooting with FortiGate and Sophos.
+- Windows Server, Active Directory, DNS/DHCP, and systems support.
+- Enterprise wireless and CCTV infrastructure operations.
+- Network troubleshooting, documentation, and infrastructure support.
 
-## About Me
+## Selected Security Work
 
-- **4+ years** of experience in IT & Networking (network administration, systems, firewalls)
-- Developing skills in **Red Teaming, web application testing, and bug bounty research**
-- Skilled in **FortiGate / Sophos**, **Windows / Linux** environments
-- Looking for **Network Security / IT Infrastructure / Junior Pentester** opportunities, including suitable international and remote roles
+- **InitCTF — Hackers In India:** Participation certificate and CTF walkthroughs. [View InitCTF write-ups](https://github.com/KyrilosKamal/Security-WriteUps-/tree/main/CTFs/InitCTF).
+- **Security Write-ups:** Technical notes and CTF walkthroughs covering security testing and investigation. [Browse repository](https://github.com/KyrilosKamal/Security-WriteUps-).
+- **Blue-Team-Studies:** SOC learning notes and planned defensive-security tracks. [Browse repository](https://github.com/KyrilosKamal/Blue-Team-Studies).
 
----
+## Certifications & Learning
 
-## Technical Arsenal
+- Certified LLM Security Expert (CLLMSE).
+- Google Technical Support Fundamentals.
+- Cisco Introduction to Cybersecurity.
+- TryHackMe learning paths and badges.
 
-<p align="center">
-  <b>Infrastructure & OS</b><br>
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" />
-  <img src="https://img.shields.io/badge/Windows_Server-0078D6?style=for-the-badge&logo=windows&logoColor=white" />
-  <img src="https://img.shields.io/badge/FortiGate-EE3124?style=for-the-badge&logo=fortinet&logoColor=white" />
-  <img src="https://img.shields.io/badge/Sophos-005EB8?style=for-the-badge&logo=sophos&logoColor=white" />
-  <img src="https://img.shields.io/badge/VMware-607078?style=for-the-badge&logo=vmware&logoColor=white" />
-</p>
+For current TryHackMe progress and earned badges, see the [official profile](https://tryhackme.com/p/Hackth3Path).
 
-<p align="center">
-  <b>Offensive Security & Scripting</b><br>
-  <img src="https://img.shields.io/badge/Kali_Linux-557C94?style=for-the-badge&logo=kali-linux&logoColor=white" />
-  <img src="https://img.shields.io/badge/Nmap-00457C?style=for-the-badge&logo=nmap&logoColor=white" />
-  <img src="https://img.shields.io/badge/Metasploit-2596CD?style=for-the-badge&logo=metasploit&logoColor=white" />
-  <img src="https://img.shields.io/badge/Burp_Suite-FF6633?style=for-the-badge&logo=burpsuite&logoColor=white" />
-  <img src="https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white" />
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white" />
-</p>
+## Featured Badge
 
----
+[![First Step into SOC](https://assets.tryhackme.com/img/badges/first-step-into-soc.png)](https://tryhackme.com/p/Hackth3Path)
 
-## Currently Working On
+## Projects
 
-- Preparing for **eJPT** (INE Security)
-- Continuing structured **TryHackMe** hands-on learning
-- Practicing **Bug Bounty** hunting
-- Building practical skills through **TryHackMe** labs — current profile statistics are linked above
+- [Portfolio website](https://kyrilloskamal.github.io/KyrilosKamal/)
+- [Blue-Team-Studies](https://github.com/KyrilosKamal/Blue-Team-Studies)
+- [Security-WriteUps-](https://github.com/KyrilosKamal/Security-WriteUps-)
 
----
+## Contact
 
-## Connect With Me
-
-<p align="center">
-  <a href="https://kyrilloskamal.github.io/KyrillosKamal">
-    <img src="https://img.shields.io/badge/Portfolio-Website-blue?style=for-the-badge&logo=google-chrome&logoColor=white" />
-  </a>
-  <a href="https://linkedin.com/in/kyrillos-kamal">
-    <img src="https://img.shields.io/badge/LinkedIn-Kyrillos_Kamal-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" />
-  </a>
-  <a href="https://github.com/KyrilosKamal">
-    <img src="https://img.shields.io/badge/GitHub-KyrilosKamal-181717?style=for-the-badge&logo=github&logoColor=white" />
-  </a>
-</p>
-
----
-
-<p align="center">
-  <i> "The quieter you become, the more you are able to hear." — Kali Linux</i>
-</p>
+- [LinkedIn](https://linkedin.com/in/kyrillos-kamal)
+- [GitHub](https://github.com/KyrilosKamal)
+- [TryHackMe](https://tryhackme.com/p/Hackth3Path)
