@@ -34,6 +34,7 @@ Completed notes are not represented as production SOC experience or validated de
 ## Selected Security Work
 
 - **InitCTF — Hackers In India:** Participation certificate and CTF walkthroughs. [View InitCTF write-ups](https://github.com/KyrilosKamal/Security-WriteUps-/tree/main/CTFs/InitCTF).
+- **Crate-CTF 2026 — FOI:** Participated with team `EgyptianPharohs`; team placed 112th with 1,900 / 2,400 points, solving 19 of 24 challenges. Listed under CTF & Security Events in the portfolio.
 - **Security Write-ups:** Technical notes and CTF walkthroughs covering security testing and investigation. [Browse repository](https://github.com/KyrilosKamal/Security-WriteUps-).
 - **Blue-Team-Studies:** SOC learning notes and planned defensive-security tracks. [Browse repository](https://github.com/KyrilosKamal/Blue-Team-Studies).
 
