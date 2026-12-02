@@ -40,31 +40,31 @@ jobs:
           username = os.environ["THM_USERNAME"]
           url = f"https://tryhackme.com/api/v2/public-profile?username={username}"
           # TryHackMe rate-limits the shared GitHub Actions egress IPs (HTTP 429).
-    # Retry with backoff so a transient 429 does not fail the whole refresh.
+          # Retry with backoff so a transient 429 does not fail the whole refresh.
           response = None
           last_error = None
-    for attempt in range(1, 6):
-        try:
-            response = requests.get(
+          for attempt in range(1, 6):
+            try:
+              response = requests.get(
                 url,
                 impersonate="chrome",
                 headers={"Accept": "application/json"},
                 timeout=30,
-            )
-            response.raise_for_status()
-            break
-        except Exception as exc:
-            last_error = exc
-            if "429" in str(exc):
+              )
+              response.raise_for_status()
+              break
+            except Exception as exc:
+              last_error = exc
+              if "429" in str(exc):
                 wait_seconds = 60 * attempt
                 print(f"TryHackMe returned 429 (attempt {attempt}/5); waiting {wait_seconds}s before retry")
                 time.sleep(wait_seconds)
-            elif attempt == 5:
+              elif attempt == 5:
                 raise
-            else:
+              else:
                 time.sleep(10)
-          if response is None:
-              raise RuntimeError(f"TryHackMe request failed after 5 attempts: {last_error}")
+                if response is None:
+                  raise RuntimeError(f"TryHackMe request failed after 5 attempts: {last_error}")
               
           payload = response.json()
 
