@@ -90,22 +90,13 @@
       --border: #2a2a3a;
       --text: #e0e0e8;
       --text-muted: #7a7a9a;
-      --accent: #ff0040;
-      --accent-dim: rgba(255, 0, 64, 0.15);
-      --accent-glow: rgba(255, 0, 64, 0.4);
-      --danger: #ff0040;
-      --warning: #ff8c00;
-      --info: #00d4ff;
-      --nav-height: 60px;
-    }
-
-    body.blue-team {
       --accent: #00d4ff;
       --accent-dim: rgba(0, 212, 255, 0.15);
       --accent-glow: rgba(0, 212, 255, 0.4);
       --danger: #00d4ff;
       --warning: #ff8c00;
       --info: #ff0040;
+      --nav-height: 60px;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -183,25 +174,7 @@
     }
     .nav-logo span { color: var(--text-muted); text-shadow: none; }
     .nav-right { display: flex; align-items: center; gap: 2rem; flex-shrink: 0; }
-    .theme-toggle {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-family: 'Fira Code', monospace;
-      font-size: 0.7rem;
-      padding: 6px 12px;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: all 0.3s;
-      white-space: nowrap;
-      flex-shrink: 0;
-      line-height: 1.2;
-    }
-    .theme-toggle:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      box-shadow: 0 0 15px var(--accent-dim);
-    }
+    /* Blue Team only; theme switching removed. */
     .nav-links { display: flex; gap: 2rem; }
     .nav-links a {
       font-family: 'Fira Code', monospace;
@@ -1445,7 +1418,6 @@
       .bounty-grid { grid-template-columns: 1fr; }
       nav { padding: 0 3%; }
       .nav-logo { font-size: 0.8rem; }
-      .theme-toggle { font-size: 0.6rem; padding: 5px 10px; }
       .focus-header { gap: 1rem; }
       .focus-pct-circle { width: 72px; height: 72px; }
       .focus-pct-number { font-size: 1.2rem; }
@@ -1538,7 +1510,6 @@
   <nav aria-label="Primary">
     <a href="#hero" class="nav-logo">root@darknet<span>:~#</span></a>
     <div class="nav-right">
-      <button class="theme-toggle" id="theme-toggle" aria-pressed="true">[ SWITCH TO OFFENSIVE VIEW ]</button>
       <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">&#9776;</button>
       <div class="nav-links" id="nav-menu">
         <a href="#profile">/profile</a>
@@ -1565,7 +1536,7 @@
 <div class="hero-motto">See the signal. Investigate the evidence. Strengthen the defense.</div>
 <p class="hero-sub">IT and Network Security professional with <strong style="color: var(--text);">4+ years of experience</strong> in enterprise infrastructure, network administration, and firewall management. Building a defensive-security portfolio through structured SOC learning, alert-triage study, and a documented roadmap for Windows security monitoring and detection engineering.</p>
 <div class="hero-cta">
-<a class="cta-btn cta-primary" href="https://drive.proton.me/urls/PSB4NVYWHM#oUf78vmLtFE1" target="_blank" rel="noopener noreferrer">[ Download Resume ]</a>
+<a class="cta-btn cta-primary" href="#resume-placeholder" >[ SOC Resume PDF — upload pending ]</a>
 <a class="cta-btn" href="https://github.com/KyrilosKamal/Blue-Team-Studies" target="_blank" rel="noopener noreferrer">[ Blue Team Studies ]</a>
 <a class="cta-btn" href="#contact">[ Contact Me ]</a></div>
 <div class="terminal-window"><div class="terminal-header"><span class="btn red"></span><span class="btn yellow"></span><span class="btn green"></span><span class="terminal-title">analyst@kyrillos: ~</span></div><div class="terminal-body">
@@ -1680,9 +1651,10 @@
 
   <section id="bug-bounty">
     <div class="section-label">06 / offensive security research</div>
-    <h2><span class="hash">##</span> Offensive security research. // A supporting perspective.</h2>
+    <h2><span class="hash">##</span> Offensive security research. // Supporting perspective.</h2>
+    <p class="bounty-legend">Bug bounty hunting and penetration testing are my hobbies — they strengthen my defensive work by improving my understanding of attacker behavior, application weaknesses, and root causes.</p>
     <p class="bounty-legend"><strong>Status key:</strong> Validated / Triaged = confirmed and triaged by the program · Duplicate = independently identified, closed as a duplicate of a known issue (not a newly accepted vulnerability) · Informational = P5 / no security impact · Submitted / Pending = awaiting triage · Training / Lab = practice platform, not a bounty result. Severity labels are my submitted assessments unless a program explicitly assigned them; no bounty payouts are claimed. Details stay within each program's disclosure policy.</p>
-    <p class="bounty-summary"><strong>At a glance:</strong> 9 case studies — 1 validated engagement (5 triaged findings) · 6 closed as duplicate (root causes independently confirmed) · 1 informational (P5) · 1 training platform. Expand any card for methodology and technical detail.</p>
+    <p class="bounty-summary"><strong>At a glance:</strong> 9 case studies — HackerOne D-You / German EUDI Wallet: 5 validated findings (2 Critical, 2 High, 1 Medium) · 6 closed as duplicate after independently confirmed root causes · 1 informational (P5) · 1 training platform. Expand any card for methodology and technical detail.</p>
 
     <div class="bounty-grid">
 
@@ -1893,7 +1865,7 @@
     <div class="exp-timeline">
       <div class="exp-item">
         <div class="exp-header">
-          <span class="exp-role">Assistant IT Manager</span>
+          <span class="exp-role">Assistant IT Manager – IT Security</span>
           <span class="exp-date">Dec 2025 – Present</span>
         </div>
         <div class="exp-company">Golden Beach Lazuli Marsa Alam | Marsa Alam, Egypt</div>
@@ -1901,7 +1873,7 @@
           <ul>
             <li>Spearheaded emergency response to an incomplete IT handover, conducting ground-up discovery across a /16 IP range.</li>
             <li>Deployed and managed 180+ Omada-controlled APs and 200+ IP cameras across segmented VLANs (Staff, Guest, CCTV, Servers, IPTV).</li>
-            <li>Engineered FortiGate firewall policies and hardened Active Directory across the hotel's segmented operational environment.</li>
+            <li>Engineered FortiGate firewall policies and hardened Active Directory across the hotel's segmented operational environment supporting 500+ endpoints.</li>
             <li>Spearheaded the creation of foundational IT documentation from scratch, including network topology maps, asset registers, and initial incident response policies, transforming an undocumented environment into a structured and manageable system.</li>
           </ul>
         </div>
@@ -1909,15 +1881,15 @@
 
       <div class="exp-item">
         <div class="exp-header">
-          <span class="exp-role">Network Administrator</span>
+          <span class="exp-role">Network Security Administrator</span>
           <span class="exp-date">Feb 2024 – Dec 2025</span>
         </div>
         <div class="exp-company">Stella Sidi Abd El-Rahman Resort | North Coast, Egypt</div>
         <div class="exp-desc">
           <ul>
-            <li>Administered a high-density resort network across segmented network zones, maintaining connectivity for hotel operations.</li>
-            <li>Managed VPNs, prioritized operational incidents, and monitored system logs to support service availability and incident response.</li>
-            <li>Configured and secured routers, switches, and access points with role-based access policies.</li>
+            <li>Maintained LAN/WAN and Wi-Fi infrastructure with 50+ access points at 99% uptime across five operational zones.</li>
+            <li>Monitored system logs and responded to incidents, reducing average incident downtime to under 30 minutes.</li>
+            <li>Resolved hardware, software, and network issues for 200+ staff and guests with a sub-2-hour response SLA; enforced segmentation and role-based access policies.</li>
           </ul>
         </div>
       </div>
@@ -2018,7 +1990,7 @@
           <li><strong>Pre-Security</strong> — TryHackMe (Completed)</li>
           <li><strong>Cyber Security 101</strong> — TryHackMe (Completed)</li>
           <li class="cert-group-label">Certification preparation</li>
-          <li><strong>eJPT</strong> — INE Security (preparation; exam status to be confirmed)</li>
+          <li><strong>eJPT</strong> — INE Security (preparation; In preparation — exam not yet taken)</li>
         </ul>
         <p class="edu-note">Self-study and course-completion records are not represented as vendor certification exams. See the certificate gallery for available credential images and issuer links.</p>
       </div>
@@ -2114,9 +2086,10 @@
         <a href="https://github.com/KyrilosKamal" target="_blank" rel="noopener noreferrer" class="contact-link">[github]</a>
         <a href="https://tryhackme.com/p/Hackth3Path" target="_blank" rel="noopener noreferrer" class="contact-link">[tryhackme]</a>
       </div>
-      <a href="https://drive.proton.me/urls/PSB4NVYWHM#oUf78vmLtFE1" target="_blank" rel="noopener noreferrer" class="resume-btn">
-        [ Download Resume (PDF) ]
+      <a href="#resume-placeholder" target="_blank" rel="noopener noreferrer" class="resume-btn">
+        [ SOC Resume PDF — upload pending ]
       </a>
+      <p id="resume-placeholder" class="edu-note">SOC-focused PDF placeholder. Upload the final file as <code>assets/Kyrillos_Kamal_SOC_Analyst_CV.pdf</code> and replace this placeholder link.</p>
     </div>
   </section>
 
@@ -2135,6 +2108,20 @@
       }[ch]));
 
       const writeupsData = [
+        {
+          tag: "Advent of Cyber 2026 · Day 1",
+          title: "Who's Home?",
+          desc: "Windows user-account investigation using Event Viewer and Security Event IDs 4720 (user account created) and 4624 (successful logon), including disabling a rogue administrator account.",
+          tools: ["Windows Accounts", "Event Viewer", "Event ID 4720", "Event ID 4624"],
+          link: "https://github.com/KyrilosKamal/Security-WriteUps-"
+        },
+        {
+          tag: "Advent of Cyber 2026 · Day 2",
+          title: "Key Under the Mat",
+          desc: "Password-security concepts covering credential stuffing, multi-factor authentication, and password-vault usage.",
+          tools: ["Credential Stuffing", "MFA", "Password Vaults"],
+          link: "https://github.com/KyrilosKamal/Security-WriteUps-"
+        },
         {
           tag: "TryHackMe",
           title: "Recruit — Web Exploitation",
@@ -2232,12 +2219,12 @@
           verifyNote: "Team: EgyptianPharohs · Team placement: 112th · Team score: 1,900 / 2,400 · Team challenges solved: 19 / 24"
         },
         { id: "ejpt", title: "eJPT — Junior Penetration Tester", issuer: "INE Security", date: "In Progress", status: "in-progress", img: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23ffffff'/%3E%3Ctext x='200' y='135' font-family='monospace' font-size='90' font-weight='bold' fill='%23ff0040' text-anchor='middle'%3EeJPT%3C/text%3E%3Ctext x='200' y='180' font-family='monospace' font-size='22' fill='%23555566' text-anchor='middle'%3EIN PROGRESS%3C/text%3E%3Ctext x='200' y='210' font-family='monospace' font-size='14' fill='%23888899' text-anchor='middle'%3EINE Security%3C/text%3E%3C/svg%3E", verify: "https://ine.com/security/certifications/ejpt-certification" },
-        { id: "udemy-ip-subnetting", title: "IP Addressing and Subnetting — Hands-on Learning", issuer: "Udemy", date: "Earned", status: "earned", img: "https://i.postimg.cc/jStFFxKg/image.png", verify: "https://www.udemy.com/certificate/UC-0b9c6ed5-3867-43ed-974e-7604590e517a/" },
-        { id: "udemy-powershell", title: "PowerShell Basics", issuer: "Udemy", date: "Earned", status: "earned", img: "https://i.postimg.cc/4ypWWM0J/image.png", verify: "https://www.udemy.com/certificate/UC-2ab65f2a-a9ce-460a-8474-5b17070a4d1b/" },
-        { id: "udemy-mcse-2022", title: "Ultimate Windows Server 2022 — MCSE", issuer: "Udemy", date: "Earned", status: "earned", img: "https://i.postimg.cc/C1q7KXSn/image.png", verify: "https://www.udemy.com/certificate/UC-866db552-b1c7-4288-ab7c-2eef053ecb8f/" },
-        { id: "udemy-linux-ideal-job", title: "Complete Linux Training Course", issuer: "Udemy", date: "Earned", status: "earned", img: "https://i.postimg.cc/0N6dtF6f/image.png", verify: "https://www.udemy.com/certificate/UC-96a0d528-3e71-4e53-a36b-317b9ebf0063/" },
-        { id: "udemy-ccna-networking", title: "CCNA Networking Essentials — Comprehensive Cisco", issuer: "Udemy", date: "Earned", status: "earned", img: "https://i.postimg.cc/rsT1wphc/image.png", verify: "https://www.udemy.com/certificate/UC-916e8695-bc24-47c2-a70b-a9f41fecee8f/" },
-        { id: "udemy-comptia-a-plus", title: "Master Course in CompTIA A+ (Core 1 & Core 2)", issuer: "Udemy", date: "Earned", status: "earned", img: "https://i.postimg.cc/65YrBtC9/image.png", verify: "https://www.udemy.com/certificate/UC-48a834ab-752f-4a97-af36-32ff8137ef0d/" },
+        { id: "udemy-ip-subnetting", title: "IP Addressing and Subnetting — Udemy Course", issuer: "Udemy", date: "Completion date not recorded", status: "earned", img: "https://i.postimg.cc/jStFFxKg/image.png", verify: "https://www.udemy.com/certificate/UC-0b9c6ed5-3867-43ed-974e-7604590e517a/" },
+        { id: "udemy-powershell", title: "PowerShell Basics — Udemy Course", issuer: "Udemy", date: "Earned", status: "earned", img: "https://i.postimg.cc/4ypWWM0J/image.png", verify: "https://www.udemy.com/certificate/UC-2ab65f2a-a9ce-460a-8474-5b17070a4d1b/" },
+        { id: "udemy-mcse-2022", title: "Ultimate Windows Server 2022 — MCSE Topics Course", issuer: "Udemy", date: "Earned", status: "earned", img: "https://i.postimg.cc/C1q7KXSn/image.png", verify: "https://www.udemy.com/certificate/UC-866db552-b1c7-4288-ab7c-2eef053ecb8f/" },
+        { id: "udemy-linux-ideal-job", title: "Complete Linux Training Course — Udemy Course", issuer: "Udemy", date: "Earned", status: "earned", img: "https://i.postimg.cc/0N6dtF6f/image.png", verify: "https://www.udemy.com/certificate/UC-96a0d528-3e71-4e53-a36b-317b9ebf0063/" },
+        { id: "udemy-ccna-networking", title: "CCNA Networking Essentials — Udemy Course", issuer: "Udemy", date: "Earned", status: "earned", img: "https://i.postimg.cc/rsT1wphc/image.png", verify: "https://www.udemy.com/certificate/UC-916e8695-bc24-47c2-a70b-a9f41fecee8f/" },
+        { id: "udemy-comptia-a-plus", title: "CompTIA A+ Core 1 & Core 2 — Udemy Course", issuer: "Udemy", date: "Earned", status: "earned", img: "https://i.postimg.cc/65YrBtC9/image.png", verify: "https://www.udemy.com/certificate/UC-48a834ab-752f-4a97-af36-32ff8137ef0d/" },
         { id: "thm-pre-security", title: "Pre-Security", issuer: "TryHackMe", date: "2026", status: "earned", img: "https://i.postimg.cc/28Bc6qjJ/image.png", verify: "https://tryhackme.com/p/Hackth3Path" },
         { id: "thm-security-101", title: "Cyber Security 101", issuer: "TryHackMe", date: "2026", status: "earned", img: "https://i.postimg.cc/GpzzNGzd/image.png", verify: "https://tryhackme.com/p/Hackth3Path" },
         { id: "thm-hacker-holidays", title: "Hacker Holidays", issuer: "TryHackMe", date: "August 2026", status: "earned", img: "https://i.postimg.cc/sxGcv8zZ/image.png", verify: "https://tryhackme.com/p/Hackth3Path" },
@@ -2253,7 +2240,6 @@
         { id: "thm-soc-sim-first-alert", title: "First alert closed", issuer: "TryHackMe", date: "23 Nov 2026", img: "https://assets.tryhackme.com/img/badges/soc-sim-first-alert-closed.png", verify: "https://tryhackme.com/Hackth3Path/badges/soc-sim-first-alert-closed" },
         { id: "thm-soc-apprentice", title: "SOC Apprentice", issuer: "TryHackMe", date: "23 Nov 2026", img: "https://assets.tryhackme.com/img/badges/soc-apprentice.png", verify: "https://tryhackme.com/Hackth3Path/badges/soc-apprentice" },
         { id: "thm-first-mobile-quiz", title: "First Mobile Quiz", issuer: "TryHackMe", date: "14 Sep 2026", img: "https://assets.tryhackme.com/img/badges/first-mobile-quiz.png", verify: "https://tryhackme.com/Hackth3Path/badges/first-mobile-quiz" },
-        { id: "certiprof-csfpc", title: "Cyber Security Foundation Professional Certificate — CSFPC™", issuer: "Certiprof", date: "Expired", img: "https://images.credly.com/size/340x340/images/8a0fb550-4d51-41d0-be50-6c1f54526539/Cybersecurity-Foundation-Professional-Certificate-CSFPC.png", verify: "https://www.credly.com/badges/dce5e72e-3f60-40de-9276-d858a06bc2c7/public_url" },
         { id: "cisco-intro-cybersecurity", title: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", date: "2025", img: "https://images.credly.com/size/340x340/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png", verify: "https://www.credly.com/badges/008ce403-bb16-4d4e-9c9f-e2707a9f3c8f/public_url" },
         { id: "thm-cat-linux", title: "cat linux.txt", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/linux.png", verify: "https://tryhackme.com/p/Hackth3Path" },
         { id: "thm-streak3", title: "3 Day Streak", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/streak3.png", verify: "https://tryhackme.com/p/Hackth3Path" },
@@ -2546,28 +2532,6 @@
         });
       }
 
-      function initThemeToggle() {
-        const toggleBtn = document.getElementById('theme-toggle');
-        if (!toggleBtn) return;
-        let isBlue = document.body.classList.contains('blue-team');
-        try {
-          const savedTheme = localStorage.getItem('portfolio-theme');
-          if (savedTheme === 'offensive') isBlue = false;
-          if (savedTheme === 'blue') isBlue = true;
-        } catch (_) {}
-        const syncThemeControl = () => {
-          document.body.classList.toggle('blue-team', isBlue);
-          toggleBtn.textContent = isBlue ? '[ SWITCH TO OFFENSIVE VIEW ]' : '[ SWITCH TO BLUE TEAM ]';
-          toggleBtn.setAttribute('aria-pressed', String(isBlue));
-        };
-        syncThemeControl();
-        toggleBtn.addEventListener('click', () => {
-          isBlue = !isBlue;
-          syncThemeControl();
-          try { localStorage.setItem('portfolio-theme', isBlue ? 'blue' : 'offensive'); } catch (_) {}
-        });
-      }
-
       function initConsole() {
         const output = document.getElementById('console-output');
         const input = document.getElementById('console-input');
@@ -2585,7 +2549,7 @@
           research: () => writeupsData.map((w, i) => `  [${i + 1}] ${w.title} — ${w.link || w.noLinkText || 'No public link'}`).concat(['Bug bounty case studies (validated / duplicate / informational): see the /bounty section.']),
           certifications: () => ['Training/self-study: FortiGate/NSE4 topics, CCNA topics, Sophos Firewall, Windows Server/MCSE topics, CompTIA A+ topics','Certification preparation: eJPT (INE Security; current exam status not independently confirmed)','Completed paths: TryHackMe Pre-Security, Cyber Security 101','Course certificates + verification links: see the /certs section.'],
           thm: () => ['Current rank, level, completed rooms, streak, and badges are maintained on the official profile.','https://tryhackme.com/p/Hackth3Path'],
-          resume: () => ['Resume (PDF): https://drive.proton.me/urls/PSB4NVYWHM#oUf78vmLtFE1'],
+          resume: () => ['Resume (PDF): #resume-placeholder'],
           scan: () => ['SYNTHETIC DEMONSTRATION — NOT A REAL SCAN OR EXPLOITATION','No packets are sent and no host is contacted.','Illustrative target: example.invalid (reserved documentation domain)','Example output only: 22/tcp open ssh; 80/tcp open http','No vulnerability assessment was performed.'],
           inject: () => ['SYNTHETIC DEMONSTRATION — NOT A REAL SCAN OR EXPLOITATION','No HTTP request is sent and no database is accessed.','Illustrative test case: a login parameter is reviewed for SQL injection risk.','Expected defensive control: parameterized queries and server-side input handling.','No credentials or database records were retrieved.'],
           flag: () => ['Searching for hidden flags...','[!] No flag found in the DOM.','[!] Hint: Check the HTML source code, look for a comment.','Try: view-source:https://kyriloskamal.github.io/KyrilosKamal/'],
@@ -2751,7 +2715,6 @@
         renderTHMBadges();
         renderCerts(certsData);
         renderBadges(badgesData);
-        initThemeToggle();
         initConsole();
         initCertLightbox();
         initCertFilters();
