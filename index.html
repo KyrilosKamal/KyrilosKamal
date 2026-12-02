@@ -10,7 +10,7 @@
        browsers ignore them in <meta> tags, and GitHub Pages cannot set custom headers.
        Removed to avoid a false sense of security. The CSP and referrer meta tags DO work. -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#050508">
+  <meta name="theme-color" content="#050a14">
 
   <title>Kyrillos Kamal — Blue Team | SOC Operations | Network Security</title>
   <meta name="description" content="Kyrillos Kamal — IT and network security professional transitioning into SOC operations, with 4 years of infrastructure and firewall experience and documented SOC Level 1 study, alert-triage workflows, and detection learning.">
@@ -43,7 +43,7 @@
   
   <meta name="twitter:image:alt" content="Kyrillos Kamal — Blue Team & Network Security">
 
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23050508'/%3E%3Ctext x='50' y='68' font-family='monospace' font-size='55' font-weight='bold' fill='%23ff0040' text-anchor='middle'%3EKK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23050a14'/%3E%3Ctext x='50' y='68' font-family='monospace' font-size='55' font-weight='bold' fill='%2300d4ff' text-anchor='middle'%3EKK%3C/text%3E%3C/svg%3E">
 
   <script type="application/ld+json">
   {
@@ -83,18 +83,24 @@
 
   <style>
     :root {
-      --bg: #050508;
-      --surface: #0f0f15;
-      --surface-light: #181822;
-      --border: #2a2a3a;
-      --text: #e0e0e8;
-      --text-muted: #7a7a9a;
+      --bg: #050a14;
+      --surface: #0b1220;
+      --surface-light: #131e33;
+      --border: #22304d;
+      --text: #eaf2ff;
+      --text-muted: #9fb0d0;
       --accent: #00d4ff;
       --accent-dim: rgba(0, 212, 255, 0.15);
       --accent-glow: rgba(0, 212, 255, 0.4);
-      --danger: #00d4ff;
-      --warning: #ff8c00;
-      --info: #ff0040;
+  --accent-2: #38bdf8;
+  --success: #22c55e;
+  --success-dim: rgba(34,197,94,0.15);
+  --warning-dim: rgba(245,158,11,0.15);
+  --danger-dim: rgba(239,68,68,0.15);
+  --danger-glow: rgba(239,68,68,0.35);
+      --danger: #f87171;
+      --warning: #f59e0b;
+      --info: #38bdf8;
       --nav-height: 60px;
     }
 
@@ -141,7 +147,7 @@
       text-shadow: 0 0 5px var(--accent-glow);
       min-height: 1.8em;
     }
-    .boot-log .ok { color: #00ff00; }
+    .boot-log .ok { color: #22c55e; }
     .loader-bar {
       width: 300px; height: 2px; background: var(--surface-light); border-radius: 1px; overflow: hidden;
       margin-top: 1rem;
@@ -155,7 +161,7 @@
 
     nav {
       position: fixed; top: 0; left: 0; right: 0; height: var(--nav-height);
-      background: rgba(5, 5, 8, 0.85); backdrop-filter: blur(12px);
+      background: rgba(5, 10, 20, 0.85); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border); z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 5%;
@@ -243,15 +249,15 @@
       width: 100%;
       max-width: 450px;
       border-radius: 12px;
-      box-shadow: 0 0 40px rgba(255, 0, 64, 0.15);
-      border: 1px solid rgba(255, 0, 64, 0.2);
+      box-shadow: 0 0 40px var(--accent-dim);
+      border: 1px solid rgba(0, 212, 255, 0.2);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       outline: none;
     }
 
     .hero-video:hover {
       transform: translateY(-5px) scale(1.02);
-      box-shadow: 0 0 60px rgba(255, 0, 64, 0.3);
+      box-shadow: 0 0 60px var(--accent-glow);
     }
 
     .system-status {
@@ -278,7 +284,7 @@
       font-weight: 700;
       line-height: 1.2;
       margin-bottom: 1.5rem;
-      background: linear-gradient(90deg, #ffffff 0%, var(--accent) 100%);
+      background: linear-gradient(90deg, var(--text) 0%, var(--accent) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -348,7 +354,7 @@
     .terminal-header .btn { width: 10px; height: 10px; border-radius: 50%; }
     .terminal-header .btn.red { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
     .terminal-header .btn.yellow { background: var(--warning); }
-    .terminal-header .btn.green { background: #00ff00; }
+    .terminal-header .btn.green { background: #22c55e; }
     .terminal-title { margin-left: auto; font-size: 0.7rem; color: var(--text-muted); }
     .terminal-body { padding: 16px; font-size: 0.85rem; line-height: 1.8; }
     .terminal-body .prompt { color: var(--accent); text-shadow: 0 0 5px var(--accent-glow); }
@@ -536,10 +542,10 @@
       font-family: 'Fira Code', monospace;
       font-size: 0.7rem;
       padding: 2px 8px;
-      background: var(--accent-dim);
-      border: 1px solid var(--accent);
+      background: var(--success-dim);
+      border: 1px solid var(--success);
       border-radius: 4px;
-      color: var(--accent);
+      color: var(--success);
       text-transform: uppercase;
       letter-spacing: 1px;
       white-space: nowrap;
@@ -607,18 +613,21 @@
     #tryhackme { padding-top: 60px; }
     .thm-container { text-align: center; }
     .thm-profile-link {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.25rem;
       margin-bottom: 1.5rem;
-      transition: transform 0.3s;
-    }
-    .thm-profile-link:hover { transform: scale(1.05); }
-    .thm-profile-link img {
-      max-width: 300px;
-      height: auto;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent);
       border-radius: 8px;
-      box-shadow: 0 0 30px var(--accent-dim);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
     }
-    .thm-stats-grid {
+    .thm-profile-link:hover { background: rgba(0, 212, 255, 0.25); box-shadow: 0 0 20px var(--accent-glow); transform: translateY(-2px); }
+        .thm-stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 1rem;
@@ -653,7 +662,7 @@
       background: var(--surface-light);
       border: 1px solid var(--border);
       border-radius: 4px;
-      color: var(--warning);
+      color: var(--accent);
     }
 
     #education { padding-top: 60px; }
@@ -672,7 +681,7 @@
     }
     .edu-title { font-family: 'Fira Code', monospace; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.25rem; }
     .edu-inst { font-size: 0.85rem; color: var(--text-muted); }
-    .edu-year { font-family: 'Fira Code', monospace; font-size: 0.75rem; color: var(--warning); margin-top: 0.5rem; }
+    .edu-year { font-family: 'Fira Code', monospace; font-size: 0.75rem; color: var(--accent-2); margin-top: 0.5rem; }
     .cert-list { list-style: none; padding: 0; }
     .cert-list li {
       font-size: 0.85rem;
@@ -781,13 +790,13 @@
     }
     .cert-status-badge.earned {
       background: var(--accent);
-      color: #fff;
+      color: #050a14;
       box-shadow: 0 0 10px var(--accent-glow);
     }
     .cert-status-badge.in-progress {
       background: var(--warning);
       color: #000;
-      box-shadow: 0 0 10px rgba(255, 140, 0, 0.5);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
     }
 
     .cert-info {
@@ -945,11 +954,11 @@
     .console-output .output { color: var(--text-muted); }
     .console-output .error {
       color: var(--danger);
-      text-shadow: 0 0 5px var(--accent-glow);
+      text-shadow: 0 0 5px var(--danger-glow);
     }
     .console-output .success {
-      color: var(--accent);
-      text-shadow: 0 0 5px var(--accent-glow);
+      color: var(--success);
+      text-shadow: 0 0 5px var(--success-dim);
     }
 
     .console-input-wrapper {
@@ -995,7 +1004,7 @@
     #cert-lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(5, 5, 8, 0.95);
+      background: rgba(5, 10, 20, 0.95);
       backdrop-filter: blur(8px);
       z-index: 20000;
       display: flex;
@@ -1098,7 +1107,7 @@
       display: none;
       width: 100%;
       padding: 1rem;
-      background: rgba(255, 0, 64, 0.05);
+      background: var(--accent-dim);
       border: 1px dashed var(--accent);
       border-radius: 6px;
       margin-bottom: 1rem;
@@ -1450,14 +1459,14 @@
     .bounty-classes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.75rem; }
     .cert-group-title { grid-column: 1 / -1; font-family: 'Fira Code', monospace; color: var(--text); font-size: 0.95rem; letter-spacing: 1px; margin: 1.25rem 0 0.25rem; border-left: 3px solid var(--accent); padding-left: 0.6rem; }
     .cert-group-label { list-style: none; font-family: 'Fira Code', monospace; color: var(--accent); font-size: 0.75rem; letter-spacing: 1px; text-transform: uppercase; margin: 0.9rem 0 0.3rem; }
-    .lb-verify-note { color: var(--warning); font-size: 0.78rem; line-height: 1.5; margin-bottom: 0.75rem; }
+    .lb-verify-note { color: var(--accent-2); font-size: 0.78rem; line-height: 1.5; margin-bottom: 0.75rem; }
     .noscript-note { color: var(--text-muted); font-size: 0.85rem; grid-column: 1 / -1; }
     .nav-toggle { display: none; background: transparent; border: 1px solid var(--border); color: var(--text); font-size: 1.05rem; line-height: 1; padding: 6px 10px; border-radius: 4px; cursor: pointer; }
     @media (max-width: 900px) {
       .nav-toggle { display: inline-flex; align-items: center; }
-      .nav-links { display: flex; position: fixed; top: var(--nav-height); left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(5, 5, 8, 0.97); border-bottom: 1px solid var(--border); padding: 0.5rem 0; transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; max-height: calc(100vh - var(--nav-height)); overflow-y: auto; }
+      .nav-links { display: flex; position: fixed; top: var(--nav-height); left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(5, 10, 20, 0.97); border-bottom: 1px solid var(--border); padding: 0.5rem 0; transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s; max-height: calc(100vh - var(--nav-height)); overflow-y: auto; }
       .nav-links.open { transform: translateY(0); opacity: 1; visibility: visible; }
-      .nav-links a { padding: 12px 5%; border-top: 1px solid rgba(42, 42, 58, 0.5); }
+      .nav-links a { padding: 12px 5%; border-top: 1px solid rgba(34, 48, 77, 0.5); }
       .hero-cta { justify-content: center; }
     }
     @media (max-width: 480px) {
@@ -1487,7 +1496,7 @@
     .soc-card-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:.65rem; margin-bottom:1rem; }
     .soc-index { color:var(--text-muted); font:500 .68rem 'Fira Code',monospace; letter-spacing:.08em; }
     .soc-state { display:inline-flex; align-items:center; border:1px solid currentColor; border-radius:3px; padding:.2rem .5rem; font:500 .65rem 'Fira Code',monospace; letter-spacing:.03em; }
-    .soc-state.complete { color:var(--accent); }
+    .soc-state.complete { color:var(--success); }
     .soc-state.planned { color:var(--warning); }
     .soc-card h3 { color:var(--text); font-size:1.05rem; margin-bottom:.65rem; }
     .soc-card p { color:var(--text-muted); font-size:.88rem; line-height:1.75; margin-bottom:1rem; }
@@ -1635,7 +1644,7 @@
       <div class="bounty-card">
         <div class="bounty-header">
           <span class="bounty-status">Engagement Complete</span>
-          <span class="bounty-status" style="background: transparent; border-color: var(--info); color: var(--info);">Validated / Triaged · 5 Findings (2 Critical · 2 High · 1 Medium)</span>
+          <span class="bounty-status" style="background: transparent; border-color: var(--success); color: var(--success);">Validated / Triaged · 5 Findings (2 Critical · 2 High · 1 Medium)</span>
         </div>
         <div class="bounty-title">HackerOne — D-You App &amp; German EUDI Wallet Ecosystem</div>
         <div class="bounty-classes"><span class="note-tool">JWT/PKIX Validation</span><span class="note-tool">RFC 9421 Signatures</span><span class="note-tool">Device Binding</span><span class="note-tool">Notification Routing</span></div>
@@ -1657,7 +1666,7 @@
       <div class="bounty-card">
         <div class="bounty-header">
           <span class="bounty-status">Engagement Complete</span>
-          <span class="bounty-status" style="background: transparent; border-color: var(--warning); color: var(--warning);">Informational (P5)</span>
+          <span class="bounty-status" style="background: transparent; border-color: var(--info); color: var(--info);">Informational (P5)</span>
         </div>
         <div class="bounty-title">Bugcrowd — LaunchDarkly Program</div>
         <div class="bounty-classes"><span class="note-tool">Recon</span><span class="note-tool">OWASP Top 10</span><span class="note-tool">Business Logic</span></div>
@@ -1679,7 +1688,7 @@
       <div class="bounty-card">
         <div class="bounty-header">
           <span class="bounty-status">Engagement Complete</span>
-          <span class="bounty-status" style="background: transparent; border-color: var(--warning); color: var(--warning);">Duplicate · Independently Confirmed</span>
+          <span class="bounty-status" style="background: transparent; border-color: var(--text-muted); color: var(--text-muted);">Duplicate · Independently Confirmed</span>
         </div>
         <div class="bounty-title">HackerOne — Arc Node (Consensus Client)</div>
         <div class="bounty-classes"><span class="note-tool">Unhandled Error Path</span><span class="note-tool">Startup DoS</span></div>
@@ -1701,7 +1710,7 @@
       <div class="bounty-card">
         <div class="bounty-header">
           <span class="bounty-status">Engagement Complete</span>
-          <span class="bounty-status" style="background: transparent; border-color: var(--warning); color: var(--warning);">Duplicate · Independently Confirmed</span>
+          <span class="bounty-status" style="background: transparent; border-color: var(--text-muted); color: var(--text-muted);">Duplicate · Independently Confirmed</span>
         </div>
         <div class="bounty-title">HackerOne — Banco Plata (Fintech · Mexico)</div>
         <div class="bounty-classes"><span class="note-tool">CORS Misconfiguration</span><span class="note-tool">Credentialed Origin Reflection</span></div>
@@ -1723,7 +1732,7 @@
       <div class="bounty-card">
         <div class="bounty-header">
           <span class="bounty-status">Engagement Complete</span>
-          <span class="bounty-status" style="background: transparent; border-color: var(--warning); color: var(--warning);">2 Findings · Duplicate (Confirmed Root Cause)</span>
+          <span class="bounty-status" style="background: transparent; border-color: var(--text-muted); color: var(--text-muted);">2 Findings · Duplicate (Confirmed Root Cause)</span>
         </div>
         <div class="bounty-title">HackerOne — Omarchy (Source Code Pentest &amp; Review)</div>
         <div class="bounty-classes"><span class="note-tool">Command Injection ×2</span><span class="note-tool">.desktop Persistence</span></div>
@@ -1745,7 +1754,7 @@
       <div class="bounty-card">
         <div class="bounty-header">
           <span class="bounty-status">Engagement Complete</span>
-          <span class="bounty-status" style="background: transparent; border-color: var(--warning); color: var(--warning);">2 Findings (1 Critical · 1 Medium, reported) · Duplicate</span>
+          <span class="bounty-status" style="background: transparent; border-color: var(--text-muted); color: var(--text-muted);">2 Findings (1 Critical · 1 Medium, reported) · Duplicate</span>
         </div>
         <div class="bounty-title">Bugcrowd — Lively Apps (PocketQuery for Confluence)</div>
         <div class="bounty-classes"><span class="note-tool">SQL Injection</span><span class="note-tool">SSRF</span><span class="note-tool">Egress Allowlist Bypass</span></div>
@@ -1781,7 +1790,7 @@
           <li><span class="step">03.</span> <strong>Reporting</strong> — Delivered a comprehensive report detailing the unauthenticated write, mass-assignment risks, and exact reproduction steps. Proposed robust remediation including authentication, URL allowlisting, and scoped WebSocket broadcasts.</li>
         </ul>
         <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1rem;">
-          <strong style="color: var(--danger);">Current Status:</strong> Closed as Duplicate — the vulnerability was correctly identified independently, ahead of public disclosure. Severity shown is my submitted assessment.
+          <strong style="color: var(--accent);">Current Status:</strong> Closed as Duplicate — the vulnerability was correctly identified independently, ahead of public disclosure. Severity shown is my submitted assessment.
         </p>
         </details>
       </div>
@@ -1789,7 +1798,7 @@
       <div class="bounty-card">
         <div class="bounty-header">
           <span class="bounty-status">Engagement Complete</span>
-          <span class="bounty-status" style="background: transparent; border-color: var(--warning); color: var(--warning);">Duplicate · Independently Confirmed</span>
+          <span class="bounty-status" style="background: transparent; border-color: var(--text-muted); color: var(--text-muted);">Duplicate · Independently Confirmed</span>
         </div>
         <div class="bounty-title">HackerOne — Brave Browser (Network Boundary Bypass)</div>
         <div class="bounty-classes"><span class="note-tool">Network Boundary Bypass</span><span class="note-tool">Local Network Requests</span></div>
@@ -1811,7 +1820,7 @@
       <div class="bounty-card">
         <div class="bounty-header">
           <span class="bounty-status">Training Platform</span>
-          <span class="bounty-status" style="background: transparent; border-color: var(--info); color: var(--info);">100% Complete</span>
+          <span class="bounty-status" style="background: transparent; border-color: var(--success); color: var(--success);">100% Complete</span>
         </div>
         <div class="bounty-title">HackerOne — Hacker101 CTF Platform</div>
         <div class="bounty-classes"><span class="note-tool">XSS</span><span class="note-tool">SQLi</span><span class="note-tool">CSRF</span><span class="note-tool">SSRF</span><span class="note-tool">Crypto</span><span class="note-tool">Logic</span></div>
@@ -2193,7 +2202,7 @@
           img: "https://i.postimg.cc/LXD9PP6V/Crate-CTF.png",
           verifyNote: "Team: EgyptianPharohs · Team placement: 112th · Team score: 1,900 / 2,400 · Team challenges solved: 19 / 24"
         },
-        { id: "ejpt", title: "eJPT — Junior Penetration Tester", issuer: "INE Security", date: "In preparation — exam not yet taken", status: "in-progress", img: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23ffffff'/%3E%3Ctext x='200' y='135' font-family='monospace' font-size='90' font-weight='bold' fill='%23ff0040' text-anchor='middle'%3EeJPT%3C/text%3E%3Ctext x='200' y='180' font-family='monospace' font-size='22' fill='%23555566' text-anchor='middle'%3EIN PROGRESS%3C/text%3E%3Ctext x='200' y='210' font-family='monospace' font-size='14' fill='%23888899' text-anchor='middle'%3EINE Security%3C/text%3E%3C/svg%3E", verify: "https://ine.com/security/certifications/ejpt-certification" },
+        { id: "ejpt", title: "eJPT — Junior Penetration Tester", issuer: "INE Security", date: "In preparation — exam not yet taken", status: "in-progress", img: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23ffffff'/%3E%3Ctext x='200' y='135' font-family='monospace' font-size='90' font-weight='bold' fill='%231d4ed8' text-anchor='middle'%3EeJPT%3C/text%3E%3Ctext x='200' y='180' font-family='monospace' font-size='22' fill='%23475569' text-anchor='middle'%3EIN PROGRESS%3C/text%3E%3Ctext x='200' y='210' font-family='monospace' font-size='14' fill='%2364748b' text-anchor='middle'%3EINE Security%3C/text%3E%3C/svg%3E", verify: "https://ine.com/security/certifications/ejpt-certification" },
         { id: "udemy-ip-subnetting", title: "IP Addressing and Subnetting — Udemy Course", issuer: "Udemy", date: "March 30, 2025", status: "earned", img: "https://i.postimg.cc/jStFFxKg/image.png", verify: "https://www.udemy.com/certificate/UC-0b9c6ed5-3867-43ed-974e-7604590e517a/" },
         { id: "udemy-powershell", title: "PowerShell Basics — Udemy Course", issuer: "Udemy", date: "2023", status: "earned", img: "https://i.postimg.cc/4ypWWM0J/image.png", verify: "https://www.udemy.com/certificate/UC-2ab65f2a-a9ce-460a-8474-5b17070a4d1b/" },
         { id: "udemy-mcse-2022", title: "Ultimate Windows Server 2022 — MCSE Topics Course", issuer: "Udemy", date: "2023", status: "earned", img: "https://i.postimg.cc/C1q7KXSn/image.png", verify: "https://www.udemy.com/certificate/UC-866db552-b1c7-4288-ab7c-2eef053ecb8f/" },
