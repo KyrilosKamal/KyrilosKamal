@@ -756,7 +756,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #ffffff;
+      background: var(--bg-card);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -767,7 +767,7 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #ffffff;
+      background: var(--bg-card);
       transition: transform 0.3s;
     }
     .cert-card:hover .cert-thumb-wrap img {
@@ -799,7 +799,14 @@
       box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
     }
 
-    .cert-info {
+    .cert-status-badge.course-completed { background: var(--success); color: #050a14; box-shadow: 0 0 10px rgba(34, 197, 94, 0.5); }
+
+.cert-text-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; height: 100%; padding: 1rem; text-align: center; }
+.cert-text-card .cert-text-title { font-size: 1.05rem; font-weight: 700; color: var(--text); }
+.cert-text-card .cert-text-issuer { font-size: 0.85rem; color: var(--accent); }
+.cert-text-card .cert-text-note { font-size: 0.8rem; color: var(--text-muted); }
+
+.cert-info {
       padding: 1rem 1.25rem 1.25rem;
       display: flex;
       flex-direction: column;
@@ -829,7 +836,7 @@
 
     .badges-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 1.5rem;
     }
 
@@ -869,6 +876,10 @@
       position: relative;
       width: 140px;
       height: 140px;
+  padding: 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1072,7 +1083,7 @@
     .lightbox-body {
       flex: 1;
       min-height: 0;
-      background: #ffffff;
+      background: var(--bg-card);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1395,7 +1406,10 @@
       padding-left: 1rem;
     }
 
-    @media (max-width: 1024px) {
+    .focus-research a { color: var(--accent); text-decoration: none; }
+.focus-research a:hover { text-decoration: underline; }
+
+@media (max-width: 1024px) {
       .hero-grid {
         grid-template-columns: 1fr;
         text-align: center;
@@ -1419,7 +1433,7 @@
       h2 { font-size: 1.4rem; }
       .hero-title { font-size: 1.8rem; }
       .certs-grid { grid-template-columns: 1fr; }
-      .badges-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); }
+      .badges-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
       .badge-thumb-wrap { width: 100px; height: 100px; }
       .lightbox-body img { max-height: 60vh; }
       .console-output { height: 250px; }
@@ -1478,7 +1492,7 @@
 
     /* ===== Quality-fix refinements ===== */
     .cert-group-title.hidden { display: none; }
-    .bounty-summary { color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; margin: 0 0 1.5rem; }
+    .sev-critical { color: var(--danger); font-weight: 700; }.bounty-summary { color: var(--text-muted); font-size: 0.85rem; line-height: 1.6; margin: 0 0 1.5rem; }
     .bounty-details { margin-top: 0.75rem; }
     .bounty-summary-toggle { cursor: pointer; font-family: 'Fira Code', monospace; font-size: 0.8rem; color: var(--accent); padding: 6px 0; list-style: none; display: inline-flex; align-items: center; gap: 6px; }
     .bounty-summary-toggle::-webkit-details-marker { display: none; }
@@ -1516,7 +1530,7 @@
   </div>
 
   <nav aria-label="Primary">
-    <a href="#hero" class="nav-logo">root@darknet<span>:~#</span></a>
+    <a href="#hero" class="nav-logo">analyst@kyrillos<span>:~$</span></a>
     <div class="nav-right">
       <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open navigation menu">&#9776;</button>
       <div class="nav-links" id="nav-menu">
@@ -1636,15 +1650,15 @@
     <div class="section-label">06 / bug bounty &amp; vulnerability research — hobby</div>
     <h2><span class="hash">##</span> Bug bounty &amp; vulnerability research. // Supporting perspective.</h2>
     <p class="bounty-legend"><strong>Hobby — not my career target:</strong> Bug bounty hunting and penetration testing strengthen my understanding of attacker behavior, application weaknesses and root causes, supporting a defensive SOC perspective.</p>
-    <p class="bounty-legend"><strong>Status key:</strong> Validated / Triaged = confirmed and triaged by the program · Duplicate = independently identified, closed as a duplicate of a known issue (not a newly accepted vulnerability) · Informational = P5 / no security impact · Submitted / Pending = awaiting triage · Training / Lab = practice platform, not a bounty result. Severity labels are my submitted assessments unless a program explicitly assigned them; no bounty payouts are claimed. Details stay within each program's disclosure policy.</p>
-    <p class="bounty-summary"><strong>At a glance:</strong> HackerOne D-You / German EUDI Wallet — 5 validated findings (2 Critical, 2 High, 1 Medium). Other reports were duplicates with independently confirmed root causes. See individual case studies for program status; no undisclosed impact or bounty payout is claimed.</p>
+    <p class="bounty-legend"><strong>Status key:</strong> Validated / Triaged = confirmed and triaged by the program · Duplicate = independently identified, closed as a duplicate of a known issue (not a newly accepted vulnerability) · Informational = P5 / no security impact · Submitted / Pending = awaiting triage · Training / Lab = practice platform, not a bounty result. Severity labels are my submitted assessments unless a program explicitly assigned them; no bounty payouts are claimed. Severity: <span class="sev-critical">Critical</span> is shown in danger red (#f87171). Details stay within each program's disclosure policy.</p>
+    <p class="bounty-summary"><strong>At a glance:</strong> HackerOne D-You / German EUDI Wallet — 5 validated findings (<span class="sev-critical">2 Critical</span>, 2 High, 1 Medium). Other reports were duplicates with independently confirmed root causes. See individual case studies for program status; no undisclosed impact or bounty payout is claimed.</p>
 
     <div class="bounty-grid">
 
       <div class="bounty-card">
         <div class="bounty-header">
           <span class="bounty-status">Engagement Complete</span>
-          <span class="bounty-status" style="background: transparent; border-color: var(--success); color: var(--success);">Validated / Triaged · 5 Findings (2 Critical · 2 High · 1 Medium)</span>
+          <span class="bounty-status" style="background: transparent; border-color: var(--success); color: var(--success);">Validated / Triaged · 5 Findings (<span class="sev-critical">2 Critical</span> · 2 High · 1 Medium)</span>
         </div>
         <div class="bounty-title">HackerOne — D-You App &amp; German EUDI Wallet Ecosystem</div>
         <div class="bounty-classes"><span class="note-tool">JWT/PKIX Validation</span><span class="note-tool">RFC 9421 Signatures</span><span class="note-tool">Device Binding</span><span class="note-tool">Notification Routing</span></div>
@@ -1754,7 +1768,7 @@
       <div class="bounty-card">
         <div class="bounty-header">
           <span class="bounty-status">Engagement Complete</span>
-          <span class="bounty-status" style="background: transparent; border-color: var(--text-muted); color: var(--text-muted);">2 Findings (1 Critical · 1 Medium, reported) · Duplicate</span>
+          <span class="bounty-status" style="background: transparent; border-color: var(--text-muted); color: var(--text-muted);">2 Findings (<span class="sev-critical">1 Critical</span> · 1 Medium, reported) · Duplicate</span>
         </div>
         <div class="bounty-title">Bugcrowd — Lively Apps (PocketQuery for Confluence)</div>
         <div class="bounty-classes"><span class="note-tool">SQL Injection</span><span class="note-tool">SSRF</span><span class="note-tool">Egress Allowlist Bypass</span></div>
@@ -1843,7 +1857,7 @@
 
   <section id="experience">
     <div class="section-label">07 / professional experience</div>
-    <h2><span class="hash">##</span> Where I've made an impact.</h2>
+    <h2><span class="hash">##</span> Where I've made an impact. // Professional experience.</h2>
 
     <div class="exp-timeline">
       <div class="exp-item">
@@ -1855,7 +1869,7 @@
         <div class="exp-desc">
           <ul>
             <li>Took ownership of the hotel IT security environment after an incomplete handover; completed ground-up discovery across a /16 range and produced topology maps, asset inventory and logical diagrams.</li>
-            <li>Engineered LAN/WAN infrastructure with FortiGate firewalls, core/access switches and wireless controllers for a 500+ endpoint environment; enforced Staff, Guest, CCTV, Servers and IPTV VLAN segmentation.</li>
+            <li>Engineered LAN/WAN infrastructure with FortiGate firewalls, core/access switches and wireless controllers for an environment with 500+ endpoints; enforced Staff, Guest, CCTV, Servers and IPTV VLAN segmentation.</li>
             <li>Deploy and manage 180+ Omada-controlled access points and 200+ IP cameras, maintaining VLAN isolation and 24/7 availability.</li>
             <li>Administer Windows Server, Active Directory and Domain Controller; implement role-based access and integrate PMS, ERP/accounting, HR and door-lock platforms.</li>
             <li>Provide Tier-1/2 support with direct vendor escalation; authored IT documentation and incident response policies from scratch.</li>
@@ -1912,7 +1926,7 @@
 
   <section id="tryhackme">
     <div class="section-label">08 / security labs</div>
-    <h2><span class="hash">##</span> TryHackMe Profile</h2>
+    <h2><span class="hash">##</span> TryHackMe Profile. // Hands-on security learning.</h2>
 
     <div class="thm-container">
       <a href="https://tryhackme.com/p/Hackth3Path" target="_blank" rel="noopener noreferrer" class="thm-profile-link" title="Visit my TryHackMe Profile">
@@ -1935,6 +1949,19 @@
         <div class="thm-stat">
           <div class="val" id="thm-rooms">162</div>
           <div class="label">Completed Rooms</div>
+    </div>
+    <div class="thm-stat">
+      <div class="val" id="thm-points">16,083</div>
+      <div class="label">Points</div>
+    </div>
+    <div class="thm-stat">
+      <div class="val" id="thm-streak">45</div>
+      <div class="label">Day Streak</div>
+    </div>
+    <div class="thm-stat">
+      <div class="val" id="thm-league">Silver</div>
+      <div class="label">League</div>
+    </div>
         </div>
       </div>
       <p class="thm-snapshot-note" id="thm-live-status" role="status">
@@ -1944,14 +1971,11 @@
         TryHackMe blocks live requests from browsers (CORS), so this section shows the last known stats, verified 2 December 2026.
         Visit the <a href="https://tryhackme.com/p/Hackth3Path" target="_blank" rel="noopener noreferrer">official Hackth3Path profile</a> for live information.
       </p>
-      <p class="thm-snapshot-note">All 22 earned TryHackMe badges, newest first. Select a badge to open its TryHackMe page.</p>
-      <div class="thm-badges-list" id="thm-badges" aria-label="All 22 earned TryHackMe badges"></div>
-    </div>
-  </section>
-
+      <!-- TryHackMe badges live only in §11 (Badges & Achievements). -->
+    </section>
   <section id="education">
     <div class="section-label">09 / education &amp; training</div>
-    <h2><span class="hash">##</span> Foundation &amp; continuous learning.</h2>
+    <h2><span class="hash">##</span> Foundation &amp; continuous learning. // Education &amp; training.</h2>
 
     <div class="edu-grid">
       <div class="edu-card">
@@ -1973,10 +1997,12 @@
           <li><strong>Introduction to Cybersecurity</strong> — Cisco Networking Academy (2025)</li>
           <li><strong>Pre-Security</strong> — TryHackMe (Completed)</li>
           <li><strong>Cyber Security 101</strong> — TryHackMe (Completed)</li>
+      <li><strong>SOC Level 1</strong> — TryHackMe (Completed)</li>
           <li class="cert-group-label">Certification preparation</li>
           <li><strong>eJPT</strong> — INE Security (preparation; In preparation — exam not yet taken)</li>
         </ul>
         <p class="edu-note">Self-study and course-completion records are not represented as vendor certification exams. See the certificate gallery for available credential images and issuer links.</p>
+      <p class="edu-note">Full verified credentials are in <a href="#certifications">§10 Certifications</a>; TryHackMe badges are in <a href="#badges">§11 Badges &amp; Achievements</a>.</p>
       </div>
     </div>
   </section>
@@ -1988,6 +2014,7 @@
     <div class="cert-filter-bar">
       <button class="cert-filter-btn active" data-filter="all" aria-pressed="true">[ ALL ]</button>
       <button class="cert-filter-btn" data-filter="earned" aria-pressed="false">[ EARNED ]</button>
+          <button class="cert-filter-btn" data-filter="completed" aria-pressed="false">[ COURSE COMPLETED ]</button>
       <button class="cert-filter-btn" data-filter="in-progress" aria-pressed="false">[ IN PROGRESS ]</button>
     </div>
 
@@ -2003,7 +2030,7 @@
 
   <section id="console">
     <div class="section-label">12 / interactive demo</div>
-    <h2><span class="hash">##</span> Interactive Shell</h2>
+    <h2><span class="hash">##</span> Interactive Shell. // Try a few commands.</h2>
     <p class="thm-snapshot-note">Local portfolio simulation only. Commands do not execute on a system or send network traffic; scan and inject return illustrative sample output.</p>
 
     <div class="console-window">
@@ -2011,15 +2038,15 @@
         <span class="btn red"></span>
         <span class="btn yellow"></span>
         <span class="btn green"></span>
-        <span class="terminal-title">root@darknet: ~ — interactive shell</span>
+        <span class="terminal-title">analyst@kyrillos: ~ — interactive shell</span>
       </div>
       <div class="console-output" id="console-output" role="log" aria-live="polite" aria-label="Terminal output">
-        <div class="line"><span class="prompt">root@darknet:~#</span> <span class="cmd">Welcome to Kyrillos Kamal's interactive console.</span></div>
+        <div class="line"><span class="prompt">analyst@kyrillos:~$</span> <span class="cmd">Welcome to Kyrillos Kamal's interactive console.</span></div>
         <div class="line output">Type "help" to list available commands.</div>
         <div class="line output">Try: help, about, skills, experience, projects, research, certifications, resume, contact, clear</div>
       </div>
       <div class="console-input-wrapper">
-        <span class="prompt">root@darknet:~#</span>
+        <span class="prompt">analyst@kyrillos:~$</span>
         <input type="text" id="console-input" placeholder="Type a command..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input">
       </div>
     </div>
@@ -2202,20 +2229,21 @@
           img: "https://i.postimg.cc/LXD9PP6V/Crate-CTF.png",
           verifyNote: "Team: EgyptianPharohs · Team placement: 112th · Team score: 1,900 / 2,400 · Team challenges solved: 19 / 24"
         },
-        { id: "ejpt", title: "eJPT — Junior Penetration Tester", issuer: "INE Security", date: "In preparation — exam not yet taken", status: "in-progress", img: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23ffffff'/%3E%3Ctext x='200' y='135' font-family='monospace' font-size='90' font-weight='bold' fill='%231d4ed8' text-anchor='middle'%3EeJPT%3C/text%3E%3Ctext x='200' y='180' font-family='monospace' font-size='22' fill='%23475569' text-anchor='middle'%3EIN PROGRESS%3C/text%3E%3Ctext x='200' y='210' font-family='monospace' font-size='14' fill='%2364748b' text-anchor='middle'%3EINE Security%3C/text%3E%3C/svg%3E", verify: "https://ine.com/security/certifications/ejpt-certification" },
-        { id: "udemy-ip-subnetting", title: "IP Addressing and Subnetting — Udemy Course", issuer: "Udemy", date: "March 30, 2025", status: "earned", img: "https://i.postimg.cc/jStFFxKg/image.png", verify: "https://www.udemy.com/certificate/UC-0b9c6ed5-3867-43ed-974e-7604590e517a/" },
-        { id: "udemy-powershell", title: "PowerShell Basics — Udemy Course", issuer: "Udemy", date: "2023", status: "earned", img: "https://i.postimg.cc/4ypWWM0J/image.png", verify: "https://www.udemy.com/certificate/UC-2ab65f2a-a9ce-460a-8474-5b17070a4d1b/" },
-        { id: "udemy-mcse-2022", title: "Ultimate Windows Server 2022 — MCSE Topics Course", issuer: "Udemy", date: "2023", status: "earned", img: "https://i.postimg.cc/C1q7KXSn/image.png", verify: "https://www.udemy.com/certificate/UC-866db552-b1c7-4288-ab7c-2eef053ecb8f/" },
-        { id: "udemy-linux-ideal-job", title: "Complete Linux Training Course — Udemy Course", issuer: "Udemy", date: "Dec 21, 2024", status: "earned", img: "https://i.postimg.cc/0N6dtF6f/image.png", verify: "https://www.udemy.com/certificate/UC-96a0d528-3e71-4e53-a36b-317b9ebf0063/" },
-        { id: "udemy-ccna-networking", title: "CCNA Networking Essentials — Udemy Course", issuer: "Udemy", date: "2023", status: "earned", img: "https://i.postimg.cc/rsT1wphc/image.png", verify: "https://www.udemy.com/certificate/UC-916e8695-bc24-47c2-a70b-a9f41fecee8f/" },
-        { id: "udemy-comptia-a-plus", title: "CompTIA A+ Core 1 & Core 2 — Udemy Course", issuer: "Udemy", date: "2023", status: "earned", img: "https://i.postimg.cc/65YrBtC9/image.png", verify: "https://www.udemy.com/certificate/UC-48a834ab-752f-4a97-af36-32ff8137ef0d/" },
-        { id: "thm-pre-security", title: "Pre-Security", issuer: "TryHackMe", date: "2026", status: "earned", img: "https://i.postimg.cc/28Bc6qjJ/image.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-security-101", title: "Cyber Security 101", issuer: "TryHackMe", date: "2026", status: "earned", img: "https://i.postimg.cc/GpzzNGzd/image.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-hacker-holidays", title: "Hacker Holidays", issuer: "TryHackMe", date: "August 2026", status: "earned", img: "https://i.postimg.cc/sxGcv8zZ/image.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "coursera-tech-support", title: "Technical Support Fundamentals", issuer: "Google / Coursera", date: "2023", status: "earned", img: "https://i.postimg.cc/g2HfzwNr/image.png", verify: "https://www.coursera.org/account/accomplishments/verify/Y6NM7PGTD5SM" },
-        { id: "maharatech-network-fundamentals", title: "Computer Network Fundamentals", issuer: "MaharaTech", date: "June 23, 2023", status: "earned", img: "https://i.postimg.cc/5yfzMRtk/image.png", verify: "https://maharatech.gov.eg/mod/customcert/my_certificates.php?userid=38284&certificateid=20&downloadcert=1", verifyNote: "This verification page requires learner login on MaharaTech. The certificate image is shown above — contact me for independent verification." },
-        { id: "maharatech-network-impl", title: "Implementation of Computer Network Fundamentals", issuer: "MaharaTech", date: "May 2, 2023", status: "earned", img: "https://i.postimg.cc/KvqMdQh0/image.png", verify: "https://maharatech.gov.eg/mod/customcert/my_certificates.php?userid=38284&certificateid=274&downloadcert=1", verifyNote: "This verification page requires learner login on MaharaTech. The certificate image is shown above — contact me for independent verification." },
-        { id: "maharatech-netsec-intro", title: "Introduction to Network Security", issuer: "MaharaTech", date: "Completion date not recorded", status: "earned", img: "https://i.postimg.cc/mg1tKswj/image.png", verify: "https://maharatech.gov.eg/mod/customcert/my_certificates.php?userid=38284&certificateid=55&downloadcert=1", verifyNote: "This verification page requires learner login on MaharaTech. The certificate image is shown above — contact me for independent verification." }
+        { id: "ejpt", title: "eJPT — Junior Penetration Tester", issuer: "INE Security", date: "In preparation — exam not yet taken", status: "in-progress", textCard: true, link: "https://ine.com/security/certifications/ejpt-certification", verify: "https://ine.com/security/certifications/ejpt-certification" },
+        { id: "udemy-ip-subnetting", title: "IP Addressing and Subnetting — Udemy Course", issuer: "Udemy", date: "March 30, 2025", status: "completed", img: "https://i.postimg.cc/jStFFxKg/image.png", verify: "https://www.udemy.com/certificate/UC-0b9c6ed5-3867-43ed-974e-7604590e517a/" },
+        { id: "udemy-powershell", title: "PowerShell Basics — Udemy Course", issuer: "Udemy", date: "2023", status: "completed", img: "https://i.postimg.cc/4ypWWM0J/image.png", verify: "https://www.udemy.com/certificate/UC-2ab65f2a-a9ce-460a-8474-5b17070a4d1b/" },
+        { id: "udemy-mcse-2022", title: "Ultimate Windows Server 2022 — MCSE Topics Course", issuer: "Udemy", date: "2023", status: "completed", img: "https://i.postimg.cc/C1q7KXSn/image.png", verify: "https://www.udemy.com/certificate/UC-866db552-b1c7-4288-ab7c-2eef053ecb8f/" },
+        { id: "udemy-linux-ideal-job", title: "Complete Linux Training Course — Udemy Course", issuer: "Udemy", date: "Dec 21, 2024", status: "completed", img: "https://i.postimg.cc/0N6dtF6f/image.png", verify: "https://www.udemy.com/certificate/UC-96a0d528-3e71-4e53-a36b-317b9ebf0063/" },
+        { id: "udemy-ccna-networking", title: "CCNA Networking Essentials — Udemy Course", issuer: "Udemy", date: "2023", status: "completed", img: "https://i.postimg.cc/rsT1wphc/image.png", verify: "https://www.udemy.com/certificate/UC-916e8695-bc24-47c2-a70b-a9f41fecee8f/" },
+        { id: "udemy-comptia-a-plus", title: "CompTIA A+ Core 1 & Core 2 — Udemy Course", issuer: "Udemy", date: "2023", status: "completed", img: "https://i.postimg.cc/65YrBtC9/image.png", verify: "https://www.udemy.com/certificate/UC-48a834ab-752f-4a97-af36-32ff8137ef0d/" },
+        { id: "thm-pre-security", title: "Pre-Security", issuer: "TryHackMe", date: "2026", status: "completed", img: "https://i.postimg.cc/28Bc6qjJ/image.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-security-101", title: "Cyber Security 101", issuer: "TryHackMe", date: "2026", status: "completed", img: "https://i.postimg.cc/GpzzNGzd/image.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-hacker-holidays", title: "Hacker Holidays", issuer: "TryHackMe", date: "August 2026", status: "completed", img: "https://i.postimg.cc/sxGcv8zZ/image.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+  { id: "thm-soc-level-1", title: "SOC Level 1", issuer: "TryHackMe", date: "Completed", status: "completed", link: "https://tryhackme.com/p/Hackth3Path", textCard: true },
+        { id: "coursera-tech-support", title: "Technical Support Fundamentals", issuer: "Google / Coursera", date: "2023", status: "completed", img: "https://i.postimg.cc/g2HfzwNr/image.png", verify: "https://www.coursera.org/account/accomplishments/verify/Y6NM7PGTD5SM" },
+        { id: "maharatech-network-fundamentals", title: "Computer Network Fundamentals", issuer: "MaharaTech", date: "June 23, 2023", status: "completed", img: "https://i.postimg.cc/5yfzMRtk/image.png", verify: "https://maharatech.gov.eg/mod/customcert/my_certificates.php?userid=38284&certificateid=20&downloadcert=1", verifyNote: "This verification page requires learner login on MaharaTech. The certificate image is shown above — contact me for independent verification." },
+        { id: "maharatech-network-impl", title: "Implementation of Computer Network Fundamentals", issuer: "MaharaTech", date: "May 2, 2023", status: "completed", img: "https://i.postimg.cc/KvqMdQh0/image.png", verify: "https://maharatech.gov.eg/mod/customcert/my_certificates.php?userid=38284&certificateid=274&downloadcert=1", verifyNote: "This verification page requires learner login on MaharaTech. The certificate image is shown above — contact me for independent verification." },
+        { id: "maharatech-netsec-intro", title: "Introduction to Network Security", issuer: "MaharaTech", date: "", status: "completed", img: "https://i.postimg.cc/mg1tKswj/image.png", verify: "https://maharatech.gov.eg/mod/customcert/my_certificates.php?userid=38284&certificateid=55&downloadcert=1", verifyNote: "This verification page requires learner login on MaharaTech. The certificate image is shown above — contact me for independent verification." }
       ];
 
       const badgesData = [
@@ -2225,23 +2253,23 @@
         { id: "thm-soc-apprentice", title: "SOC Apprentice", issuer: "TryHackMe", date: "23 Nov 2026", img: "https://assets.tryhackme.com/img/badges/soc-apprentice.png", verify: "https://tryhackme.com/Hackth3Path/badges/soc-apprentice" },
         { id: "thm-first-mobile-quiz", title: "First Mobile Quiz", issuer: "TryHackMe", date: "14 Sep 2026", img: "https://assets.tryhackme.com/img/badges/first-mobile-quiz.png", verify: "https://tryhackme.com/Hackth3Path/badges/first-mobile-quiz" },
         { id: "cisco-intro-cybersecurity", title: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", date: "2025", img: "https://images.credly.com/size/340x340/images/af8c6b4e-fc31-47c4-8dcb-eb7a2065dc5b/I2CS__1_.png", verify: "https://www.credly.com/badges/008ce403-bb16-4d4e-9c9f-e2707a9f3c8f/public_url" },
-        { id: "thm-cat-linux", title: "cat linux.txt", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/linux.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-streak3", title: "3 Day Streak", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/streak3.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-streak7", title: "7 Day Streak", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/streak7.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-streak30", title: "30 Day Streak", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/streak30.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-webbed", title: "Webbed", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/webbed.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-world-wide-web", title: "World Wide Web", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/howthewebworks.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-networking-nerd", title: "Networking Nerd", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/networkfundamentals.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-metasploitable", title: "Metasploitable", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/metasploit.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-blue", title: "Blue", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/blue.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-intro-web-hacking", title: "Intro to Web Hacking", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/introtowebsecurity.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-sword-apprentice", title: "Sword Apprentice", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/swordapprentice.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-shield-apprentice", title: "Shield Apprentice", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/shieldapprentice.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-cyber-ready", title: "Cyber Ready", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/careerready.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-owasp-top10", title: "OWASP Top 10", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/owasptop10.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-session-held", title: "Session Held", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/session-held.svg", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-burped", title: "Burp'ed", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/burpsuite.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-        { id: "thm-first-step-into-soc", title: "First Step into SOC", issuer: "TryHackMe", date: "Earned", img: "https://assets.tryhackme.com/img/badges/first-step-into-soc.png", verify: "https://tryhackme.com/p/Hackth3Path" }
+        { id: "thm-cat-linux", title: "cat linux.txt", issuer: "TryHackMe", date: "1 Dec 2025", img: "https://assets.tryhackme.com/img/badges/linux.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-streak3", title: "3 Day Streak", issuer: "TryHackMe", date: "1 Dec 2025", img: "https://assets.tryhackme.com/img/badges/streak3.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-streak7", title: "7 Day Streak", issuer: "TryHackMe", date: "12 Feb 2026", img: "https://assets.tryhackme.com/img/badges/streak7.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-streak30", title: "30 Day Streak", issuer: "TryHackMe", date: "18 Jun 2026", img: "https://assets.tryhackme.com/img/badges/streak30.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-webbed", title: "Webbed", issuer: "TryHackMe", date: "1 Dec 2025", img: "https://assets.tryhackme.com/img/badges/webbed.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-world-wide-web", title: "World Wide Web", issuer: "TryHackMe", date: "1 Dec 2025", img: "https://assets.tryhackme.com/img/badges/howthewebworks.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-networking-nerd", title: "Networking Nerd", issuer: "TryHackMe", date: "11 Feb 2026", img: "https://assets.tryhackme.com/img/badges/networkfundamentals.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-metasploitable", title: "Metasploitable", issuer: "TryHackMe", date: "22 May 2026", img: "https://assets.tryhackme.com/img/badges/metasploit.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-blue", title: "Blue", issuer: "TryHackMe", date: "25 May 2026", img: "https://assets.tryhackme.com/img/badges/blue.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-intro-web-hacking", title: "Intro to Web Hacking", issuer: "TryHackMe", date: "28 May 2026", img: "https://assets.tryhackme.com/img/badges/introtowebsecurity.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-sword-apprentice", title: "Sword Apprentice", issuer: "TryHackMe", date: "15 Jun 2026", img: "https://assets.tryhackme.com/img/badges/swordapprentice.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-shield-apprentice", title: "Shield Apprentice", issuer: "TryHackMe", date: "19 Jun 2026", img: "https://assets.tryhackme.com/img/badges/shieldapprentice.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-cyber-ready", title: "Cyber Ready", issuer: "TryHackMe", date: "19 Jun 2026", img: "https://assets.tryhackme.com/img/badges/careerready.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-owasp-top10", title: "OWASP Top 10", issuer: "TryHackMe", date: "23 Jun 2026", img: "https://assets.tryhackme.com/img/badges/owasptop10.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-session-held", title: "Session Held", issuer: "TryHackMe", date: "2 Jul 2026", img: "https://assets.tryhackme.com/img/badges/session-held.svg", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-burped", title: "Burp'ed", issuer: "TryHackMe", date: "28 Aug 2026", img: "https://assets.tryhackme.com/img/badges/burpsuite.png", verify: "https://tryhackme.com/p/Hackth3Path" },
+        { id: "thm-first-step-into-soc", title: "First Step into SOC", issuer: "TryHackMe", date: "12 Nov 2026", img: "https://assets.tryhackme.com/img/badges/first-step-into-soc.png", verify: "https://tryhackme.com/p/Hackth3Path" }
       ];
 
       function renderWriteups(data) {
@@ -2300,7 +2328,7 @@
       const CERT_GROUPS = [
         ['Professional Certifications', ['cllmse']],
         ['Training & Course Completion', ['udemy-ip-subnetting', 'udemy-powershell', 'udemy-mcse-2022', 'udemy-linux-ideal-job', 'udemy-ccna-networking', 'udemy-comptia-a-plus', 'coursera-tech-support', 'maharatech-network-fundamentals', 'maharatech-network-impl', 'maharatech-netsec-intro']],
-        ['TryHackMe Learning Paths', ['thm-pre-security', 'thm-security-101', 'thm-hacker-holidays']],
+        ['TryHackMe Learning Paths', ['thm-pre-security', 'thm-security-101', 'thm-hacker-holidays', 'thm-soc-level-1']],
         ['CTF & Security Events', ['blackout-ctf', 'init-ctf', 'crate-ctf-2026']],
         ['Certifications in Progress', ['ejpt']]
       ];
@@ -2316,18 +2344,18 @@
           if (!items.length) return;
           html += `<h3 class="cert-group-title">${esc(label)}</h3>`;
           items.forEach(c => {
-            const statusLabel = c.status === 'earned' ? 'EARNED' : 'IN PROGRESS';
-            const statusClass = c.status === 'earned' ? 'earned' : 'in-progress';
+            const statusLabel = c.status === 'earned' ? 'EARNED' : c.status === 'completed' ? 'COURSE COMPLETED' : 'IN PROGRESS';
+            const statusClass = c.status === 'earned' ? 'earned' : c.status === 'completed' ? 'course-completed' : 'in-progress';
             html += `
             <div class="cert-card" data-status="${esc(c.status)}" data-id="${esc(c.id)}" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View certificate: ${esc(c.title)}">
               <div class="cert-thumb-wrap">
-                <img src="${esc(c.img)}" alt="${esc(c.title)}" width="400" height="300" loading="lazy" decoding="async">
+                ${c.textCard ? `<div class="cert-text-card"><div class="cert-text-title">${esc(c.title)}</div><div class="cert-text-issuer">${esc(c.issuer)}</div><div class="cert-text-note">${esc(c.date)}</div></div>` : `<img src="${esc(c.img)}" alt="${esc(c.title)}" width="400" height="300" loading="lazy" decoding="async">`}
                 <span class="cert-status-badge ${statusClass}">${statusLabel}</span>
               </div>
               <div class="cert-info">
                 <div class="cert-title">${esc(c.title)}</div>
                 <div class="cert-issuer">${esc(c.issuer)}</div>
-                <div class="cert-date">${esc(c.date)}</div>
+                ${c.date ? `<div class="cert-date">${esc(c.date)}</div>` : ''}
               </div>
             </div>`;
           });
@@ -2336,9 +2364,9 @@
 
         grid.querySelectorAll('.cert-card').forEach(card => {
           const item = byId[card.dataset.id];
-          card.addEventListener('click', () => openLightbox(item));
+          card.addEventListener('click', () => { if (item.textCard) { if (item.link) window.open(item.link, '_blank', 'noopener'); } else { openLightbox(item); } });
           card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(item); }
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (item.textCard) { if (item.link) window.open(item.link, '_blank', 'noopener'); } else { openLightbox(item); } }
           });
         });
       }
@@ -2555,7 +2583,7 @@
           line.className = 'line';
           const prompt = document.createElement('span');
           prompt.className = 'prompt';
-          prompt.textContent = 'root@darknet:~#';
+          prompt.textContent = 'analyst@kyrillos:~$';
           const cmdSpan = document.createElement('span');
           cmdSpan.className = 'cmd';
           cmdSpan.textContent = cmd; // FIX: was innerHTML interpolation of user input (DOM XSS)
@@ -2670,7 +2698,10 @@ async function initTHMLiveStats() {
             'thm-rank': Number.isFinite(data.rank) ? `#${data.rank.toLocaleString()}` : 'Not published',
             'thm-top': Number.isFinite(data.topPercentage) ? `Top ${data.topPercentage}%` : '—',
             'thm-level': Number.isFinite(data.level) ? data.level.toLocaleString() : '—',
-            'thm-rooms': Number.isFinite(data.completedRoomsNumber) ? data.completedRoomsNumber.toLocaleString() : '—'
+            'thm-rooms': Number.isFinite(data.completedRoomsNumber) ? data.completedRoomsNumber.toLocaleString() : '—',
+        'thm-points': Number.isFinite(data.totalPoints) ? data.totalPoints.toLocaleString() : '—',
+        'thm-streak': Number.isFinite(data.streak) ? String(data.streak) : '—',
+        'thm-league': data.leagueTier ? data.leagueTier.charAt(0).toUpperCase() + data.leagueTier.slice(1) : '—',
           };
           Object.entries(values).forEach(([id, value]) => {
             const element = document.getElementById(id);
