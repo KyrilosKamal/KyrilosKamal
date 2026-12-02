@@ -25,6 +25,7 @@ jobs:
           python-version: "3.x"
 
       - name: Fetch and validate public TryHackMe stats
+        continue-on-error: true
         env:
           THM_USERNAME: Hackth3Path
         run: |

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ===== SECURITY HEADERS (GitHub Pages Meta Tag Fallback) ===== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.postimg.cc https://images.credly.com https://assets.tryhackme.com https://tryhackme-badges.s3.amazonaws.com; connect-src 'self' https://tryhackme.com https://*.workers.dev; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.postimg.cc https://images.credly.com https://assets.tryhackme.com https://tryhackme-badges.s3.amazonaws.com; connect-src 'self' https://tryhackme.com https://api.codetabs.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
   <!-- Note: X-Frame-Options and Permissions-Policy are HTTP-header-only directives;
        browsers ignore them in <meta> tags, and GitHub Pages cannot set custom headers.
        Removed to avoid a false sense of security. The CSP and referrer meta tags DO work. -->
@@ -2602,12 +2602,12 @@
       }
 
       // Live TryHackMe stats: loaded in the visitor's browser on every page load.
-// Sources are tried in order: the Cloudflare Worker proxy (thm-profile-proxy.js —
-// set THM_PROFILE_PROXY_URL to its deployed URL), the TryHackMe public profile
-// API directly (currently blocked by TryHackMe's CORS policy), and finally the
-// stored snapshot (assets/thm-stats.json) as a fallback.
-const THM_PROFILE_PROXY_URL = ''; // e.g. 'https://thm-profile-proxy.<subdomain>.workers.dev'
+// Sources are tried in order: the TryHackMe public profile API directly,
+// a public CORS proxy (no account, used only because TryHackMe blocks
+// direct browser requests with its CORS policy), and finally the
+// stored snapshot (assets/thm-stats.json) as a fallback; the snapshot is refreshed daily by GitHub Actions.
 const THM_API_URL = 'https://tryhackme.com/api/v2/public-profile?username=Hackth3Path';
+const THM_CORS_PROXY_URL = 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(THM_API_URL);
 
 async function fetchThmJson(url, timeoutMs = 8000) {
   const controller = new AbortController();
@@ -2641,8 +2641,8 @@ async function initTHMLiveStats() {
           let data = null;
     let source = 'snapshot';
     const sources = [];
-    if (THM_PROFILE_PROXY_URL) sources.push(THM_PROFILE_PROXY_URL);
     sources.push(THM_API_URL);
+    sources.push(THM_CORS_PROXY_URL);    
     for (const url of sources) {
       try {
         data = normalizeThmProfile(await fetchThmJson(url));

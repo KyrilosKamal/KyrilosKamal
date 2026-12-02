@@ -82,6 +82,6 @@ No files were pushed to GitHub and no deployment was performed.
 - Browser console evidence supplied on 2026-11-11 confirmed direct browser fetches to `tryhackme.com/api/v2/public-profile` fail CORS because the upstream response does not include `Access-Control-Allow-Origin`.
 - Added `thm-profile-proxy.js`, a Cloudflare Worker that calls the fixed public profile endpoint server-side and returns only username, rank, percentile, level, and completed room count.
 - Worker CORS allows only `https://kyriloskamal.github.io`; it accepts GET/OPTIONS, has no arbitrary URL or username parameter, forwards no visitor credentials, and caches responses for 5 minutes.
-- Updated the portfolio to request the Worker endpoint and allow `*.workers.dev` in `connect-src`.
-- **Deployment dependency:** the Worker must be deployed by the repository owner and its actual `workers.dev` URL must replace the placeholder in `index.html`. Until that is done, live stats will remain unavailable. Cloudflare deployment and live end-to-end verification were not performed from this environment.
-- Setup instructions: `THM-LIVE-SETUP.md`.
+- Updated the portfolio to request the Worker endpoint and allow the Worker host in `connect-src` (reverted 2 Dec 2026 when the Worker route was cancelled).
+- **Update 2 Dec 2026:** the Cloudflare Worker route was cancelled (no account; proxy file and setup doc deleted). Live stats now use the in-page fetch (TryHackMe API, then a public CORS proxy) with the Actions-refreshed snapshot as fallback.
+- Setup instructions: deleted with the Worker route; see the live-fetch notes in `index.html` and `.github/workflows/upate-thm-stats.yml`.
