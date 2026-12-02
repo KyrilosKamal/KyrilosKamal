@@ -2639,12 +2639,12 @@
           if (!response.ok) throw new Error(`Snapshot returned HTTP ${response.status}`);
 
           const snapshot = await response.json();
-          if (snapshot.username !== 'Hackth3Path' || !Number.isFinite(snapshot.rank) || snapshot.rank < 1) {
+          if (snapshot.username !== 'Hackth3Path' || (snapshot.rank !== null && (!Number.isFinite(snapshot.rank) || snapshot.rank < 1))) {
             throw new Error('Invalid TryHackMe snapshot');
           }
 
           const values = {
-            'thm-rank': `#${snapshot.rank.toLocaleString()}`,
+            'thm-rank': Number.isFinite(snapshot.rank) ? `#${snapshot.rank.toLocaleString()}` : 'Not published',
             'thm-top': Number.isFinite(snapshot.topPercentage) ? `Top ${snapshot.topPercentage}%` : '—',
             'thm-level': Number.isFinite(snapshot.level) ? snapshot.level.toLocaleString() : '—',
             'thm-rooms': Number.isFinite(snapshot.completedRoomsNumber) ? snapshot.completedRoomsNumber.toLocaleString() : '—'
