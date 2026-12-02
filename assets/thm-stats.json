@@ -7,8 +7,8 @@
   "completedRoomsNumber": null,
   "totalPoints": null,
   "streak": null,
-  "largestStreak": null,
+  "largestStreak": 45,
   "badgesNumber": 22,
-  "updatedAt": "2026-12-02T00:00:00Z",
-  "note": "Only Top 2% and 22 badges were confirmed from the profile details supplied by the owner; other live metrics are intentionally unpublished until the API refresh succeeds."
+  "updatedAt": "2026-12-02T18:07:00Z",
+  "note": "Top 2% and 22 badges confirmed from profile details supplied by the owner; largest streak 45 confirmed from the live TryHackMe profile on 2026-12-02. Other live metrics are intentionally unpublished until the API refresh succeeds."
 }

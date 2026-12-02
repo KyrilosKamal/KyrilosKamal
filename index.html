@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ===== SECURITY HEADERS (GitHub Pages Meta Tag Fallback) ===== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.postimg.cc https://images.credly.com https://assets.tryhackme.com https://tryhackme-badges.s3.amazonaws.com; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.postimg.cc https://images.credly.com https://assets.tryhackme.com https://tryhackme-badges.s3.amazonaws.com; connect-src 'self' https://tryhackme.com https://*.workers.dev; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
   <!-- Note: X-Frame-Options and Permissions-Policy are HTTP-header-only directives;
        browsers ignore them in <meta> tags, and GitHub Pages cannot set custom headers.
        Removed to avoid a false sense of security. The CSP and referrer meta tags DO work. -->
@@ -1930,10 +1930,10 @@
         </div>
       </div>
       <p class="thm-snapshot-note" id="thm-live-status" role="status">
-        Loading the latest scheduled TryHackMe statistics…
+        Loading live TryHackMe statistics…
       </p>
       <p class="thm-snapshot-note">
-        Statistics are refreshed automatically through GitHub Actions. If an update fails, the site keeps the last successful snapshot.
+        Statistics load live from TryHackMe on each visit. If the live request fails, the page falls back to the last known values.
         Visit the <a href="https://tryhackme.com/p/Hackth3Path" target="_blank" rel="noopener noreferrer">official Hackth3Path profile</a> for live information.
       </p>
       <p class="thm-snapshot-note">All 22 earned TryHackMe badges, newest first. Select a badge to open its TryHackMe page.</p>
@@ -2601,45 +2601,83 @@
         }, 100);
       }
 
-      async function initTHMLiveStats() {
+      // Live TryHackMe stats: loaded in the visitor's browser on every page load.
+// Sources are tried in order: the Cloudflare Worker proxy (thm-profile-proxy.js —
+// set THM_PROFILE_PROXY_URL to its deployed URL), the TryHackMe public profile
+// API directly (currently blocked by TryHackMe's CORS policy), and finally the
+// stored snapshot (assets/thm-stats.json) as a fallback.
+const THM_PROFILE_PROXY_URL = ''; // e.g. 'https://thm-profile-proxy.<subdomain>.workers.dev'
+const THM_API_URL = 'https://tryhackme.com/api/v2/public-profile?username=Hackth3Path';
+
+async function fetchThmJson(url, timeoutMs = 8000) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      cache: 'no-store',
+      headers: { 'Accept': 'application/json' },
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
+    return await response.json();
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function normalizeThmProfile(payload) {
+  const data = payload && payload.data ? payload.data : payload;
+  if (!data || data.username !== 'Hackth3Path') throw new Error('Invalid TryHackMe profile payload');
+  return data;
+}
+
+async function initTHMLiveStats() {
         const container = document.getElementById('thm-live-stats');
         const status = document.getElementById('thm-live-status');
         if (!container || !status) return;
 
         try {
-          const response = await fetch(`assets/thm-stats.json?ts=${Date.now()}`, {
-            method: 'GET',
-            cache: 'no-store',
-            headers: { 'Accept': 'application/json' }
-          });
-          if (!response.ok) throw new Error(`Snapshot returned HTTP ${response.status}`);
-
-          const snapshot = await response.json();
-          if (snapshot.username !== 'Hackth3Path' || (snapshot.rank !== null && (!Number.isFinite(snapshot.rank) || snapshot.rank < 1))) {
-            throw new Error('Invalid TryHackMe snapshot');
-          }
-
+          let data = null;
+    let source = 'snapshot';
+    const sources = [];
+    if (THM_PROFILE_PROXY_URL) sources.push(THM_PROFILE_PROXY_URL);
+    sources.push(THM_API_URL);
+    for (const url of sources) {
+      try {
+        data = normalizeThmProfile(await fetchThmJson(url));
+        source = 'live';
+        break;
+      } catch (error) {
+        console.warn('TryHackMe live source unavailable:', url, error);
+      }
+    }
+    if (!data) {
+      data = normalizeThmProfile(await fetchThmJson(`assets/thm-stats.json?ts=${Date.now()}`));
+      source = 'snapshot';
+    }
+            
+          
           const values = {
-            'thm-rank': Number.isFinite(snapshot.rank) ? `#${snapshot.rank.toLocaleString()}` : 'Not published',
-            'thm-top': Number.isFinite(snapshot.topPercentage) ? `Top ${snapshot.topPercentage}%` : '—',
-            'thm-level': Number.isFinite(snapshot.level) ? snapshot.level.toLocaleString() : '—',
-            'thm-rooms': Number.isFinite(snapshot.completedRoomsNumber) ? snapshot.completedRoomsNumber.toLocaleString() : '—'
+            'thm-rank': Number.isFinite(data.rank) ? `#${data.rank.toLocaleString()}` : 'Not published',
+            'thm-top': Number.isFinite(data.topPercentage) ? `Top ${data.topPercentage}%` : '—',
+            'thm-level': Number.isFinite(data.level) ? data.level.toLocaleString() : '—',
+            'thm-rooms': Number.isFinite(data.completedRoomsNumber) ? data.completedRoomsNumber.toLocaleString() : '—'
           };
           Object.entries(values).forEach(([id, value]) => {
             const element = document.getElementById(id);
             if (element) element.textContent = value;
           });
 
-          const updatedAt = snapshot.updatedAt ? new Date(snapshot.updatedAt) : null;
-          const dateLabel = updatedAt && !Number.isNaN(updatedAt.getTime())
-            ? updatedAt.toLocaleString()
-            : 'timestamp unavailable';
-          status.textContent = `Last successful TryHackMe snapshot · ${dateLabel}`;
+          status.textContent = source === 'live'
+      ? 'Live from TryHackMe — loaded on this visit.'
+      : 'Live refresh unavailable — showing last known TryHackMe stats.';
+          
           container.setAttribute('aria-busy', 'false');
         } catch (error) {
-          status.textContent = 'TryHackMe statistics snapshot is unavailable. Visit the official profile for current information.';
+          status.textContent = 'TryHackMe statistics are unavailable. Visit the official profile for current information.';
           container.setAttribute('aria-busy', 'false');
-          console.error('Could not load TryHackMe statistics snapshot:', error);
+          console.error('Could not load TryHackMe statistics:', error);
         }
       }
 

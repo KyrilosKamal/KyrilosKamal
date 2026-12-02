@@ -17,16 +17,16 @@ No API token, TryHackMe password, cookie, or secret is needed. The Worker reques
 In `index.html`, find:
 
 ```js
-const profileUrl = 'https://REPLACE-WITH-YOUR-WORKER-SUBDOMAIN.workers.dev';
+const THM_PROFILE_PROXY_URL = 'https://thm-profile-proxy.<your-subdomain>.workers.dev';
 ```
 
-Replace the URL with your actual Worker URL (no trailing slash), then commit and push `index.html` to GitHub. The page's Content Security Policy already permits `*.workers.dev` connections.
+Set `THM_PROFILE_PROXY_URL` in `index.html` (near the TryHackMe loader) to your actual Worker URL (no trailing slash), then commit and push `index.html` to GitHub. The page's Content Security Policy permits `https://tryhackme.com` and `https://*.workers.dev` connections. Until the Worker URL is set, the page tries the TryHackMe API directly (blocked by CORS) and falls back to the stored snapshot (assets/thm-stats.json).
 
 ## 3. Verify
 
 Open the portfolio, then browser DevTools → Network. Reload and check the request to your Worker URL. A successful response should be JSON containing `data.rank`, `data.topPercentage`, `data.level`, and `data.completedRoomsNumber`.
 
-The Worker caches responses for 5 minutes to avoid repeatedly querying TryHackMe. The displayed values are therefore live with up to approximately 5 minutes of cache delay, not a guaranteed real-time feed. If TryHackMe changes or blocks its undocumented endpoint, the portfolio displays an unavailable state rather than stale fabricated statistics.
+The Worker caches responses for 5 minutes to avoid repeatedly querying TryHackMe. The displayed values are therefore live with up to approximately 5 minutes of cache delay, not a guaranteed real-time feed. If TryHackMe changes or blocks its undocumented endpoint, the portfolio falls back to the last known stats rather than showing fabricated statistics.
 
 ## Security notes
 
