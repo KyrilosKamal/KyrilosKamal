@@ -1,9 +1,7 @@
-
 name: Update TryHackMe Stats
 
 on:
   schedule:
-    # Run daily at 00:15 UTC
     - cron: "15 0 * * *"
   workflow_dispatch:
 
@@ -13,7 +11,6 @@ permissions:
 jobs:
   update-stats:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -23,83 +20,64 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Fetch and validate TryHackMe stats
+      - name: Fetch and validate public TryHackMe stats
         env:
           THM_USERNAME: Hackth3Path
         run: |
+          python -m pip install --disable-pip-version-check curl_cffi
           python - <<'PY'
           import json
           import os
-          import urllib.request
           from datetime import datetime, timezone
           from pathlib import Path
+          from curl_cffi import requests
 
           username = os.environ["THM_USERNAME"]
-          url = (
-              "https://tryhackme.com/api/v2/public-profile"
-              f"?username={username}"
-          )
-
-          output = Path("assets/thm-stats.json")
-
-          request = urllib.request.Request(
+          url = f"https://tryhackme.com/api/v2/public-profile?username={username}"
+          response = requests.get(
               url,
-              headers={"Accept": "application/json",
-                       "User-Agent": "GitHub-Actions-THM-Stats"}
+              impersonate="chrome",
+              headers={"Accept": "application/json"},
+              timeout=30,
           )
-
-          with urllib.request.urlopen(request, timeout=20) as response:
-              if response.status != 200:
-                  raise RuntimeError(
-                      f"TryHackMe returned HTTP {response.status}"
-                  )
-              payload = json.loads(response.read().decode("utf-8"))
+          response.raise_for_status()
+          payload = response.json()
 
           if payload.get("status") != "success":
-              raise RuntimeError("Invalid TryHackMe API status")
+              raise RuntimeError("TryHackMe did not return a successful public-profile response")
 
-          profile = payload.get("data", {})
-
+          profile = payload.get("data") or {}
           if profile.get("username") != username:
-              raise RuntimeError("Unexpected TryHackMe username")
+              raise RuntimeError("TryHackMe response username did not match the requested profile")
 
-          fields = [
-              "rank",
-              "topPercentage",
-              "level",
-              "completedRoomsNumber",
-              "totalPoints",
-              "streak",
-              "largestStreak",
-              "badgesNumber",
-          ]
-
+          fields = (
+              "rank", "topPercentage", "level", "completedRoomsNumber",
+              "totalPoints", "streak", "largestStreak", "badgesNumber",
+          )
           stats = {}
           for field in fields:
               value = profile.get(field)
-              if isinstance(value, bool) or not isinstance(value, (int, float)):
-                  raise RuntimeError(f"Invalid or missing field: {field}")
-              stats[field] = value
+              if value is None:
+                  stats[field] = None
+              elif isinstance(value, bool) or not isinstance(value, (int, float)):
+                  raise RuntimeError(f"Unexpected type for {field}: {type(value).__name__}")
+              else:
+                  stats[field] = value
 
-          if stats["rank"] < 1:
+          if stats["rank"] is not None and stats["rank"] < 1:
               raise RuntimeError("Invalid global rank")
+          if stats["topPercentage"] is not None and not 0 < stats["topPercentage"] <= 100:
+              raise RuntimeError("Invalid top-percentage value")
 
+          output = Path("assets/thm-stats.json")
           data = {
               "schemaVersion": 1,
               "username": username,
               **stats,
-              "updatedAt": datetime.now(timezone.utc).isoformat(
-                  timespec="seconds"
-              ).replace("+00:00", "Z"),
+              "updatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
           }
-
           output.parent.mkdir(parents=True, exist_ok=True)
-          output.write_text(
-              json.dumps(data, indent=2) + "\n",
-              encoding="utf-8"
-          )
-
-          print("TryHackMe stats updated successfully.")
+          output.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
           print(json.dumps(data, indent=2))
           PY
 
@@ -107,9 +85,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
           git add assets/thm-stats.json
-
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
