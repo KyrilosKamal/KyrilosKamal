@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ===== SECURITY HEADERS (GitHub Pages Meta Tag Fallback) ===== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.postimg.cc https://images.credly.com https://assets.tryhackme.com https://tryhackme-badges.s3.amazonaws.com; connect-src 'self' https://tryhackme.com https://api.codetabs.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.postimg.cc https://images.credly.com https://assets.tryhackme.com; connect-src 'self' https://tryhackme.com https://api.codetabs.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
   <!-- Note: X-Frame-Options and Permissions-Policy are HTTP-header-only directives;
        browsers ignore them in <meta> tags, and GitHub Pages cannot set custom headers.
        Removed to avoid a false sense of security. The CSP and referrer meta tags DO work. -->
@@ -76,7 +76,6 @@
   <link rel="preconnect" href="https://i.postimg.cc" crossorigin>
   <link rel="preconnect" href="https://images.credly.com" crossorigin>
   <link rel="preconnect" href="https://assets.tryhackme.com" crossorigin>
-  <link rel="preconnect" href="https://tryhackme-badges.s3.amazonaws.com" crossorigin>
 
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&family=Inter:wght@300;400;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -607,13 +606,13 @@
 
     #tryhackme { padding-top: 60px; }
     .thm-container { text-align: center; }
-    .thm-badge-wrapper {
+    .thm-profile-link {
       display: inline-block;
       margin-bottom: 1.5rem;
       transition: transform 0.3s;
     }
-    .thm-badge-wrapper:hover { transform: scale(1.05); }
-    .thm-badge-wrapper img {
+    .thm-profile-link:hover { transform: scale(1.05); }
+    .thm-profile-link img {
       max-width: 300px;
       height: auto;
       border-radius: 8px;
@@ -1907,33 +1906,33 @@
     <h2><span class="hash">##</span> TryHackMe Profile</h2>
 
     <div class="thm-container">
-      <a href="https://tryhackme.com/p/Hackth3Path" target="_blank" rel="noopener noreferrer" class="thm-badge-wrapper" title="Visit my TryHackMe Profile">
-        <img src="https://tryhackme-badges.s3.amazonaws.com/Hackth3Path.png" alt="TryHackMe profile badge for Hackth3Path" width="329" height="75" loading="lazy" decoding="async">
+      <a href="https://tryhackme.com/p/Hackth3Path" target="_blank" rel="noopener noreferrer" class="thm-profile-link" title="Visit my TryHackMe Profile">
+        Visit my TryHackMe profile — Hackth3Path <span aria-hidden="true">↗</span>
       </a>
 
       <div class="thm-stats-grid" id="thm-live-stats" aria-live="polite" aria-busy="true">
         <div class="thm-stat">
-          <div class="val" id="thm-rank">Loading…</div>
+          <div class="val" id="thm-rank">#57,881</div>
           <div class="label">Global Rank</div>
         </div>
         <div class="thm-stat">
-          <div class="val" id="thm-top">—</div>
+          <div class="val" id="thm-top">Top 2%</div>
           <div class="label">Global Percentile</div>
         </div>
         <div class="thm-stat">
-          <div class="val" id="thm-level">—</div>
+          <div class="val" id="thm-level">11</div>
           <div class="label">Level</div>
         </div>
         <div class="thm-stat">
-          <div class="val" id="thm-rooms">—</div>
+          <div class="val" id="thm-rooms">162</div>
           <div class="label">Completed Rooms</div>
         </div>
       </div>
       <p class="thm-snapshot-note" id="thm-live-status" role="status">
-        Loading live TryHackMe statistics…
+        Last known TryHackMe stats — verified 2 December 2026. Live refresh is blocked by TryHackMe (CORS).
       </p>
       <p class="thm-snapshot-note">
-        Statistics load live from TryHackMe on each visit. If the live request fails, the page falls back to the last known values.
+        TryHackMe blocks live requests from browsers (CORS), so this section shows the last known stats, verified 2 December 2026.
         Visit the <a href="https://tryhackme.com/p/Hackth3Path" target="_blank" rel="noopener noreferrer">official Hackth3Path profile</a> for live information.
       </p>
       <p class="thm-snapshot-note">All 22 earned TryHackMe badges, newest first. Select a badge to open its TryHackMe page.</p>
@@ -2652,7 +2651,7 @@ async function initTHMLiveStats() {
         console.warn('TryHackMe live source unavailable:', url, error);
       }
     }
-    if (!data) {
+    if (!data || !Number.isFinite(data.rank) || !Number.isFinite(data.topPercentage) || !Number.isFinite(data.level) || !Number.isFinite(data.completedRoomsNumber)) {
       data = normalizeThmProfile(await fetchThmJson(`assets/thm-stats.json?ts=${Date.now()}`));
       source = 'snapshot';
     }
@@ -2671,11 +2670,11 @@ async function initTHMLiveStats() {
 
           status.textContent = source === 'live'
       ? 'Live from TryHackMe — loaded on this visit.'
-      : 'Live refresh unavailable — showing last known TryHackMe stats.';
+      : 'Live refresh unavailable — showing last known TryHackMe stats, verified 2 December 2026.';
           
           container.setAttribute('aria-busy', 'false');
         } catch (error) {
-          status.textContent = 'TryHackMe statistics are unavailable. Visit the official profile for current information.';
+          status.textContent = 'TryHackMe statistics could not be refreshed — showing last known stats, verified 2 December 2026. Visit the official profile for current information.';
           container.setAttribute('aria-busy', 'false');
           console.error('Could not load TryHackMe statistics:', error);
         }

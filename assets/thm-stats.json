@@ -1,14 +1,15 @@
 {
   "schemaVersion": 1,
   "username": "Hackth3Path",
-  "rank": null,
+  "rank": 57881,
   "topPercentage": 2,
-  "level": null,
-  "completedRoomsNumber": null,
-  "totalPoints": null,
-  "streak": null,
+  "level": 11,
+  "completedRoomsNumber": 162,
+  "totalPoints": 16083,
+  "streak": 45,
   "largestStreak": 45,
   "badgesNumber": 22,
-  "updatedAt": "2026-12-02T18:07:00Z",
-  "note": "Top 2% and 22 badges confirmed from profile details supplied by the owner; largest streak 45 confirmed from the live TryHackMe profile on 2026-12-02. Other live metrics are intentionally unpublished until the API refresh succeeds."
+  "leagueTier": "silver",
+  "updatedAt": "2026-12-02T19:56:00Z",
+  "note": "Last known TryHackMe stats, verified from the TryHackMe public profile API on 2026-12-02. Live fetch is blocked by TryHackMe CORS in browsers, so the site shows these last known values. Other live metrics are intentionally unpublished until the API refresh succeeds."
 }
