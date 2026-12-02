@@ -1573,7 +1573,7 @@
 </div><p class="skill-legend">Production Experience refers to operational IT/network responsibilities. Detection and SIEM skills are study / lab exposure; Wazuh and Splunk are not claimed as production deployments.</p></section>
 
 <section id="soc-operations"><div class="section-label">03 / blue team development</div><h2><span class="hash">##</span> Security Operations. // Learning with evidence.</h2>
-<p class="projects-intro">A transparent view of my defensive-security learning path. Each status reflects the current documentation in the <a href="https://github.com/KyrilosKamal/Blue-Team-Studies" target="_blank" rel="noopener noreferrer">Blue-Team-Studies repository</a>.</p>
+<p class="projects-intro">SOC preparation includes the <strong>TryHackMe SOC Level 1 path (completed)</strong> and a Blue-Team-Studies journal covering SOC workflows, alert triage, Sigma rules, SPL/KQL queries, and MITRE ATT&amp;CK mapping. Advent of Cyber 2026 blue-team room writeups are included in the technical notes below. Study notes are kept separate from validated lab work.</p>
 <div class="soc-grid">
 <article class="soc-card"><div class="soc-card-top"><span class="soc-index">01 / SOC FUNDAMENTALS</span><span class="soc-state complete">Notes completed</span></div><h3>SOC Team &amp; Analyst Foundations</h3><p>Study notes covering the SOC role, Blue Team responsibilities, analyst fundamentals, and common human and system attack vectors.</p><a href="https://github.com/KyrilosKamal/Blue-Team-Studies/tree/main/01-%20Blue%20Team%20Introduction" target="_blank" rel="noopener noreferrer">Review study notes ↗</a></article>
 <article class="soc-card"><div class="soc-card-top"><span class="soc-index">02 / SOC L1 OPERATIONS</span><span class="soc-state complete">Notes completed</span></div><h3>Alert Triage, Reporting &amp; Metrics</h3><p>Documented L1 triage workflow, alert classification, prioritization, reporting, workbooks, lookups, SLA, MTTD, MTTA, MTTR, and false-positive considerations.</p><a href="https://github.com/KyrilosKamal/Blue-Team-Studies/tree/main/02.%20SOC%20Team%20Internals" target="_blank" rel="noopener noreferrer">Review SOC notes ↗</a></article>
@@ -1588,70 +1588,45 @@
   </section>
 
   <section id="projects">
-    <div class="section-label">05 / featured projects</div>
+    <div class="section-label">05 / selected projects</div>
     <h2><span class="hash">##</span> Selected projects. // Built, documented, reviewable.</h2>
-    <p class="projects-intro">Real repositories from my <a href="https://github.com/KyrilosKamal" target="_blank" rel="noopener noreferrer">GitHub</a>. Security writeups live in <a href="https://github.com/KyrilosKamal/Security-WriteUps-" target="_blank" rel="noopener noreferrer">Security-WriteUps-</a>.</p>
+    <p class="projects-intro">Projects aligned with my SOC and network-security transition. Study notes are distinguished from validated lab work; repositories provide the technical evidence.</p>
     <div class="notes-grid">
-      <div class="note-card">
-        <div class="note-tag">Security Automation</div>
-        <div class="note-title">SecAppliance</div>
-        <div class="note-desc">Asynchronous network security scanner for automated vulnerability assessment and reconnaissance, with offline signature-based CVE mapping and credentialed auditing.</div>
-        <div class="note-meta"><strong>Problem:</strong> Automated vulnerability assessment and reconnaissance that also works offline, without external API dependencies.</div>
-        <div class="note-meta"><strong>Contribution:</strong> Built the async scanning engine, offline + online CVE mapping, credentialed SSH/WinRM auditing, and HTML reporting.</div>
-        <div class="note-tools"><span class="note-tool">Python</span><span class="note-tool">Async Scanning</span><span class="note-tool">CVE Mapping</span></div>
-        <a href="https://github.com/KyrilosKamal/SecAppliance" target="_blank" rel="noopener noreferrer" class="note-link">View Repository →</a>
-      </div>
-      <div class="note-card">
-        <div class="note-tag">Offensive Security Research</div>
-        <div class="note-title">Payload Obfuscation Engine (pobf)</div>
-        <div class="note-desc">Layered payload obfuscation engine in Go where every evasion claim is measured per stage against a 20-rule YARA suite — detection rate reported before and after each stage.</div>
-        <div class="note-meta"><strong>Problem:</strong> Evasion claims are usually unmeasured — this quantifies detection rate per obfuscation stage.</div>
-        <div class="note-meta"><strong>Contribution:</strong> Built the Go obfuscation pipeline and the per-stage YARA measurement harness (20-rule suite).</div>
-        <div class="note-tools"><span class="note-tool">Go</span><span class="note-tool">YARA</span><span class="note-tool">Detection Measurement</span></div>
-        <a href="https://github.com/KyrilosKamal/Payload-Obfuscation-Engine" target="_blank" rel="noopener noreferrer" class="note-link">View Repository →</a>
-      </div>
-      <div class="note-card">
-        <div class="note-tag">Network Infrastructure</div>
-        <div class="note-title">NetMon</div>
-        <div class="note-desc">Cross-platform network monitoring desktop app: real-time bandwidth tracking, live connection table with process/PID resolution, and integrated speed test. Published to the Arch Linux AUR as netmon-gui.</div>
-        <div class="note-meta"><strong>Problem:</strong> Lightweight, cross-platform visibility into bandwidth, connections, and data usage.</div>
-        <div class="note-meta"><strong>Contribution:</strong> Built the PySide6 desktop app (dashboard, speed test, connection table, quota tracker) and packaged it for the AUR.</div>
-        <div class="note-tools"><span class="note-tool">Python</span><span class="note-tool">PySide6</span><span class="note-tool">AUR</span></div>
-        <a href="https://github.com/KyrilosKamal/NetMon" target="_blank" rel="noopener noreferrer" class="note-link">View Repository →</a>
-      </div>
-      <div class="note-card">
-        <div class="note-tag">Security Tooling</div>
-        <div class="note-title">PassCrypt</div>
-        <div class="note-desc">Lightweight CLI file encryption tool using AES-CTR with PBKDF2-SHA256 key derivation from a passphrase — no key files or separate salt storage.</div>
-        <div class="note-meta"><strong>Problem:</strong> Simple passphrase-based file encryption without managing key files.</div>
-        <div class="note-meta"><strong>Contribution:</strong> Built the AES-CTR + PBKDF2-SHA256 CLI tool and cross-platform installer.</div>
-        <div class="note-tools"><span class="note-tool">Python</span><span class="note-tool">AES-CTR</span><span class="note-tool">PBKDF2</span></div>
-        <a href="https://github.com/KyrilosKamal/PassCrypt" target="_blank" rel="noopener noreferrer" class="note-link">View Repository →</a>
-      </div>
       <div class="note-card">
         <div class="note-tag">Blue Team Learning Journal</div>
         <div class="note-title">Blue-Team-Studies</div>
-        <div class="note-desc">Structured learning journal for SOC operations, alert triage and reporting, Windows security monitoring, and detection engineering. Current progress and planned practical work are explicitly tracked in the repository.</div>
-        <div class="note-meta"><strong>Scope:</strong> SOC fundamentals and SOC team operations notes completed; Windows monitoring and detection engineering practical work planned.</div>
-        <div class="note-meta"><strong>Method:</strong> Separate study notes from lab evidence; validate commands, queries, and detection logic before marking them tested.</div>
-        <div class="note-tools"><span class="note-tool">SOC L1</span><span class="note-tool">Windows Telemetry</span><span class="note-tool">Detection Engineering</span></div>
+        <div class="note-desc">SOC learning journal covering the L1 alert-triage workflow, alert classification and reporting, Sigma rules, SPL/KQL queries, and LetsDefend / Blue Team Labs Online writeups mapped to MITRE ATT&amp;CK.</div>
+        <div class="note-meta"><strong>Evidence:</strong> Completed study paths and documented notes are kept separate from validated lab work and practical detections.</div>
+        <div class="note-tools"><span class="note-tool">SOC L1</span><span class="note-tool">Sigma</span><span class="note-tool">SPL / KQL</span><span class="note-tool">MITRE ATT&amp;CK</span></div>
         <a href="https://github.com/KyrilosKamal/Blue-Team-Studies" target="_blank" rel="noopener noreferrer" class="note-link">View Repository →</a>
       </div>
       <div class="note-card">
-        <div class="note-tag">Network Automation</div>
-        <div class="note-title">Simple-Network-Scanner</div>
-        <div class="note-desc">Bash ping-sweep tool with regex-validated subnet input and live host status reporting — quick local-network diagnostics from the terminal.</div>
-        <div class="note-meta"><strong>Problem:</strong> Quick live-host discovery on a local subnet without extra tooling.</div>
-        <div class="note-meta"><strong>Contribution:</strong> Built the Bash ping-sweep with regex-validated input and a summary report.</div>
-        <div class="note-tools"><span class="note-tool">Bash</span><span class="note-tool">Ping Sweep</span><span class="note-tool">Linux</span></div>
-        <a href="https://github.com/KyrilosKamal/Simple-Network-Scanner" target="_blank" rel="noopener noreferrer" class="note-link">View Repository →</a>
+        <div class="note-tag">Network Security Research</div>
+        <div class="note-title">MITM Attack Research — Browsec VPN Extension</div>
+        <div class="note-desc">Investigated a browser VPN extension rewriting GitHub CDN URLs to a malicious domain; confirmed URL hijacking through Wireshark traffic analysis and documented the attack chain, indicators of compromise and remediation.</div>
+        <div class="note-tools"><span class="note-tool">Wireshark</span><span class="note-tool">PCAP Analysis</span><span class="note-tool">IOCs</span></div>
+        <a href="https://github.com/KyrilosKamal/Security-WriteUps-" target="_blank" rel="noopener noreferrer" class="note-link">View Write-up Repository →</a>
+      </div>
+      <div class="note-card">
+        <div class="note-tag">Security Automation</div>
+        <div class="note-title">SecAppliance</div>
+        <div class="note-desc">Asynchronous Python scanner for network reconnaissance and vulnerability assessment, with offline signature-based CVE mapping, credentialed SSH/WinRM audit mode, and automated HTML reporting.</div>
+        <div class="note-tools"><span class="note-tool">Python</span><span class="note-tool">Async Scanning</span><span class="note-tool">CVE Mapping</span><span class="note-tool">SSH / WinRM</span></div>
+        <a href="https://github.com/KyrilosKamal/SecAppliance" target="_blank" rel="noopener noreferrer" class="note-link">View Repository →</a>
+      </div>
+      <div class="note-card">
+        <div class="note-tag">Network Monitoring</div>
+        <div class="note-title">NetMon</div>
+        <div class="note-desc">Python / PySide6 desktop application with real-time bandwidth tracking, a live connection table with process/PID resolution, and an integrated speed test; published to the Arch Linux AUR.</div>
+        <div class="note-tools"><span class="note-tool">Python</span><span class="note-tool">PySide6</span><span class="note-tool">Network Monitoring</span></div>
+        <a href="https://github.com/KyrilosKamal/NetMon" target="_blank" rel="noopener noreferrer" class="note-link">View Repository →</a>
       </div>
     </div>
   </section>
 
   <section id="bug-bounty">
-    <div class="section-label">06 / offensive security research</div>
-    <h2><span class="hash">##</span> Offensive security research. // Supporting perspective.</h2>
+    <div class="section-label">06 / bug bounty &amp; vulnerability research — hobby</div>
+    <h2><span class="hash">##</span> Bug bounty &amp; vulnerability research. // Supporting perspective.</h2>
     <p class="bounty-legend"><strong>Hobby — not my career target:</strong> Bug bounty hunting and penetration testing strengthen my understanding of attacker behavior, application weaknesses and root causes, supporting a defensive SOC perspective.</p>
     <p class="bounty-legend"><strong>Status key:</strong> Validated / Triaged = confirmed and triaged by the program · Duplicate = independently identified, closed as a duplicate of a known issue (not a newly accepted vulnerability) · Informational = P5 / no security impact · Submitted / Pending = awaiting triage · Training / Lab = practice platform, not a bounty result. Severity labels are my submitted assessments unless a program explicitly assigned them; no bounty payouts are claimed. Details stay within each program's disclosure policy.</p>
     <p class="bounty-summary"><strong>At a glance:</strong> HackerOne D-You / German EUDI Wallet — 5 validated findings (2 Critical, 2 High, 1 Medium). Other reports include duplicates independently confirmed against existing internal findings. See individual case studies for program status; no undisclosed impact or bounty payout is claimed.</p>
@@ -2546,7 +2521,7 @@
           skills: () => ['Production Experience: TCP/IP, DNS, VLAN segmentation, routing/switching, FortiGate & Sophos, VPN, Windows Server, AD, DNS/DHCP, GPO, VMware/Hyper-V','Detection & Analysis — Study/Lab: Windows Event Logs (4624/4625/4688), Sysmon concepts, Sigma, SPL/KQL, MITRE ATT&CK, Wireshark PCAP analysis','Tools & Platforms — Study/Lab: Wazuh / Splunk SIEM concepts (home lab, in progress), Python, Bash, Nmap, Burp Suite'],
           tools: () => ['FortiGate | Sophos | Windows Server | Active Directory','Wireshark | Nmap | Python | Bash | Wazuh / Splunk (home lab study)','Sigma | SPL / KQL | MITRE ATT&CK (study / lab)'],
           experience: () => ['Dec 2025 - Present   Assistant IT Manager — Golden Beach Lazuli Marsa Alam','Feb 2024 - Dec 2025  Network Security Administrator — Stella Sidi Abd El-Rahman Resort','Feb 2023 - Jan 2024  IT & Firewall Specialist — Al-Ahram Plastic Group','Jan 2022 - Jan 2023  IT Helpdesk — Ask a Doc','Full details: see the /experience section.'],
-          projects: () => ['SecAppliance — async network security scanner (Python)','  https://github.com/KyrilosKamal/SecAppliance','Payload Obfuscation Engine — measured evasion research (Go + YARA)','  https://github.com/KyrilosKamal/Payload-Obfuscation-Engine','NetMon — network monitoring desktop app (Python/PySide6, AUR: netmon-gui)','  https://github.com/KyrilosKamal/NetMon','PassCrypt — AES-CTR file encryption CLI (Python)','  https://github.com/KyrilosKamal/PassCrypt','Blue-Team-Studies — detection notes, Sigma rules, SPL/KQL queries','  https://github.com/KyrilosKamal/Blue-Team-Studies','Simple-Network-Scanner — Bash ping sweep tool','  https://github.com/KyrilosKamal/Simple-Network-Scanner'],
+          projects: () => ['Blue-Team-Studies — SOC L1 workflows, Sigma, SPL/KQL and MITRE ATT&CK-mapped learning notes','  https://github.com/KyrilosKamal/Blue-Team-Studies','MITM Attack Research — Browsec VPN Extension (Wireshark, IOCs)','  https://github.com/KyrilosKamal/Security-WriteUps-','SecAppliance — async network vulnerability scanner (Python)','  https://github.com/KyrilosKamal/SecAppliance','NetMon — network monitoring desktop app (Python/PySide6)','  https://github.com/KyrilosKamal/NetMon'],
           research: () => writeupsData.map((w, i) => `  [${i + 1}] ${w.title} — ${w.link || w.noLinkText || 'No public link'}`).concat(['Bug bounty case studies (validated / duplicate / informational): see the /bounty section.']),
           certifications: () => ['Completed paths: TryHackMe SOC Level 1, Cyber Security 101, Pre-Security','In progress: eJPT — exam not yet taken; Jr Penetration Tester Path — TryHackMe','Course credentials: Google Technical Support Fundamentals; Cisco Introduction to Cybersecurity','Vendor-focused training / self-study topics: CCNA, FortiGate/NSE4, Sophos Firewall, Windows Server/MCSE, CompTIA A+ — not vendor exam credentials'],
           thm: () => ['Current rank, level, completed rooms, streak, and badges are maintained on the official profile.','https://tryhackme.com/p/Hackth3Path'],
