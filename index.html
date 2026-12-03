@@ -1998,8 +1998,6 @@
           <li><strong>Pre-Security</strong> — TryHackMe (Completed)</li>
           <li><strong>Cyber Security 101</strong> — TryHackMe (Completed)</li>
       <li><strong>SOC Level 1</strong> — TryHackMe (Completed)</li>
-          <li class="cert-group-label">Certification preparation</li>
-          <li><strong>eJPT</strong> — INE Security (preparation; In preparation — exam not yet taken)</li>
         </ul>
         <p class="edu-note">Self-study and course-completion records are not represented as vendor certification exams. See the certificate gallery for available credential images and issuer links.</p>
       <p class="edu-note">Full verified credentials are in <a href="#certifications">§10 Certifications</a>; TryHackMe badges are in <a href="#badges">§11 Badges &amp; Achievements</a>.</p>
@@ -2229,7 +2227,6 @@
           img: "https://i.postimg.cc/LXD9PP6V/Crate-CTF.png",
           verifyNote: "Team: EgyptianPharohs · Team placement: 112th · Team score: 1,900 / 2,400 · Team challenges solved: 19 / 24"
         },
-        { id: "ejpt", title: "eJPT — Junior Penetration Tester", issuer: "INE Security", date: "In preparation — exam not yet taken", status: "in-progress", textCard: true, link: "https://ine.com/security/certifications/ejpt-certification", verify: "https://ine.com/security/certifications/ejpt-certification" },
         { id: "udemy-ip-subnetting", title: "IP Addressing and Subnetting — Udemy Course", issuer: "Udemy", date: "March 30, 2025", status: "completed", img: "https://i.postimg.cc/jStFFxKg/image.png", verify: "https://www.udemy.com/certificate/UC-0b9c6ed5-3867-43ed-974e-7604590e517a/" },
         { id: "udemy-powershell", title: "PowerShell Basics — Udemy Course", issuer: "Udemy", date: "2023", status: "completed", img: "https://i.postimg.cc/4ypWWM0J/image.png", verify: "https://www.udemy.com/certificate/UC-2ab65f2a-a9ce-460a-8474-5b17070a4d1b/" },
         { id: "udemy-mcse-2022", title: "Ultimate Windows Server 2022 — MCSE Topics Course", issuer: "Udemy", date: "2023", status: "completed", img: "https://i.postimg.cc/C1q7KXSn/image.png", verify: "https://www.udemy.com/certificate/UC-866db552-b1c7-4288-ab7c-2eef053ecb8f/" },
@@ -2239,7 +2236,7 @@
         { id: "thm-pre-security", title: "Pre-Security", issuer: "TryHackMe", date: "2026", status: "completed", img: "https://i.postimg.cc/28Bc6qjJ/image.png", verify: "https://tryhackme.com/p/Hackth3Path" },
         { id: "thm-security-101", title: "Cyber Security 101", issuer: "TryHackMe", date: "2026", status: "completed", img: "https://i.postimg.cc/GpzzNGzd/image.png", verify: "https://tryhackme.com/p/Hackth3Path" },
         { id: "thm-hacker-holidays", title: "Hacker Holidays", issuer: "TryHackMe", date: "August 2026", status: "completed", img: "https://i.postimg.cc/sxGcv8zZ/image.png", verify: "https://tryhackme.com/p/Hackth3Path" },
-  { id: "thm-soc-level-1", title: "SOC Level 1", issuer: "TryHackMe", date: "Completed", status: "completed", link: "https://tryhackme.com/p/Hackth3Path", textCard: true },
+  { id: "thm-soc-level-1", title: "SOC Level 1", issuer: "TryHackMe", date: "In progress", status: "in-progress", link: "https://tryhackme.com/p/Hackth3Path", textCard: true },
         { id: "coursera-tech-support", title: "Technical Support Fundamentals", issuer: "Google / Coursera", date: "2023", status: "completed", img: "https://i.postimg.cc/g2HfzwNr/image.png", verify: "https://www.coursera.org/account/accomplishments/verify/Y6NM7PGTD5SM" },
         { id: "maharatech-network-fundamentals", title: "Computer Network Fundamentals", issuer: "MaharaTech", date: "June 23, 2023", status: "completed", img: "https://i.postimg.cc/5yfzMRtk/image.png", verify: "https://maharatech.gov.eg/mod/customcert/my_certificates.php?userid=38284&certificateid=20&downloadcert=1", verifyNote: "This verification page requires learner login on MaharaTech. The certificate image is shown above — contact me for independent verification." },
         { id: "maharatech-network-impl", title: "Implementation of Computer Network Fundamentals", issuer: "MaharaTech", date: "May 2, 2023", status: "completed", img: "https://i.postimg.cc/KvqMdQh0/image.png", verify: "https://maharatech.gov.eg/mod/customcert/my_certificates.php?userid=38284&certificateid=274&downloadcert=1", verifyNote: "This verification page requires learner login on MaharaTech. The certificate image is shown above — contact me for independent verification." },
@@ -2328,9 +2325,9 @@
       const CERT_GROUPS = [
         ['Professional Certifications', ['cllmse']],
         ['Training & Course Completion', ['udemy-ip-subnetting', 'udemy-powershell', 'udemy-mcse-2022', 'udemy-linux-ideal-job', 'udemy-ccna-networking', 'udemy-comptia-a-plus', 'coursera-tech-support', 'maharatech-network-fundamentals', 'maharatech-network-impl', 'maharatech-netsec-intro']],
-        ['TryHackMe Learning Paths', ['thm-pre-security', 'thm-security-101', 'thm-hacker-holidays', 'thm-soc-level-1']],
+        ['TryHackMe Learning Paths', ['thm-pre-security', 'thm-security-101', 'thm-hacker-holidays']],
         ['CTF & Security Events', ['blackout-ctf', 'init-ctf', 'crate-ctf-2026']],
-        ['Certifications in Progress', ['ejpt']]
+        ['Certifications in Progress', ['thm-soc-level-1']]
       ];
 
       function renderCerts(data) {
@@ -2559,7 +2556,7 @@
           experience: () => ['Dec 2025 - Present   Assistant IT Manager — Golden Beach Lazuli Marsa Alam','Feb 2024 - Dec 2025  Network Security Administrator — Stella Sidi Abd El-Rahman Resort','Feb 2023 - Jan 2024  IT & Firewall Specialist — Al-Ahram Plastic Group','Jan 2022 - Jan 2023  IT Helpdesk — Ask a Doc','Full details: see the /experience section.'],
           projects: () => ['Blue-Team-Studies — SOC L1 workflows, Sigma, SPL/KQL and MITRE ATT&CK-mapped learning notes','  https://github.com/KyrilosKamal/Blue-Team-Studies','MITM Attack Research — Browsec VPN Extension (Wireshark, IOCs)','  https://github.com/KyrilosKamal/Security-WriteUps-','SecAppliance — async network vulnerability scanner (Python)','  https://github.com/KyrilosKamal/SecAppliance','NetMon — network monitoring desktop app (Python/PySide6)','  https://github.com/KyrilosKamal/NetMon'],
           research: () => writeupsData.map((w, i) => `  [${i + 1}] ${w.title} — ${w.link || w.noLinkText || 'No public link'}`).concat(['Bug bounty case studies (validated / duplicate / informational): see the /bounty section.']),
-          certifications: () => ['Completed paths: TryHackMe SOC Level 1, Cyber Security 101, Pre-Security','In preparation: eJPT — exam not yet taken; Jr Penetration Tester Path — TryHackMe','Course credentials: Google Technical Support Fundamentals; Cisco Introduction to Cybersecurity','Vendor-focused training / self-study topics: CCNA, FortiGate/NSE4, Sophos Firewall, Windows Server/MCSE, CompTIA A+ — not vendor exam credentials'],
+          certifications: () => ['Completed paths: TryHackMe SOC Level 1, Cyber Security 101, Pre-Security','In preparation: Jr Penetration Tester Path — TryHackMe','Course credentials: Google Technical Support Fundamentals; Cisco Introduction to Cybersecurity','Vendor-focused training / self-study topics: CCNA, FortiGate/NSE4, Sophos Firewall, Windows Server/MCSE, CompTIA A+ — not vendor exam credentials'],
           thm: () => ['Current rank, level, completed rooms, streak, and badges are maintained on the official profile.','https://tryhackme.com/p/Hackth3Path'],
           resume: () => ['Resume (PDF): https://drive.proton.me/urls/0WG9XSH73M#uLosoMhWtDri'],
           scan: () => ['SYNTHETIC DEMONSTRATION — NOT A REAL SCAN OR EXPLOITATION','No packets are sent and no host is contacted.','Illustrative target: example.invalid (reserved documentation domain)','Example output only: 22/tcp open ssh; 80/tcp open http','No vulnerability assessment was performed.'],

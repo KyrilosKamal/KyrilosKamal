@@ -51,7 +51,7 @@ Please verify these personal facts and claims:
 3. Education institution, degree, and graduation year.
 4. Relocation destinations and current preferred work location.
 5. The CLLMSE credential details and issuer verification page.
-6. The status of eJPT preparation.
+6. The status of in-progress certification preparation.
 7. The listed selected TryHackMe badge names.
 
 The availability field was removed rather than guessing your notice period or start date.
