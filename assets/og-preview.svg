@@ -1,71 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <defs>
-    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#eaf2ff"/>
-      <stop offset="100%" stop-color="#00d4ff"/>
-    </linearGradient>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="4" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-
-  <!-- Background -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- SOC / Blue Team og banner for Kyrillos Kamal — source for og-preview.png (1200x630).
+       Palette: bg #050a14, surface #0b1220, surface-light #131e33, border #22304d,
+       text #eaf2ff, muted #9fb0d0, accent #00d4ff, info #38bdf8, success #22c55e, warning #f59e0b. -->
   <rect width="1200" height="630" fill="#050a14"/>
-
-  <!-- Subtle grid overlay -->
-  <g opacity="0.06" stroke="#38bdf8" stroke-width="1">
-    <line x1="0" y1="100" x2="1200" y2="100"/>
-    <line x1="0" y1="200" x2="1200" y2="200"/>
-    <line x1="0" y1="300" x2="1200" y2="300"/>
-    <line x1="0" y1="400" x2="1200" y2="400"/>
-    <line x1="0" y1="500" x2="1200" y2="500"/>
-    <line x1="200" y1="0" x2="200" y2="630"/>
-    <line x1="400" y1="0" x2="400" y2="630"/>
-    <line x1="600" y1="0" x2="600" y2="630"/>
-    <line x1="800" y1="0" x2="800" y2="630"/>
-    <line x1="1000" y1="0" x2="1000" y2="630"/>
+  <rect x="24" y="24" width="1152" height="582" rx="20" fill="none" stroke="#22304d" stroke-width="2"/>
+  <!-- terminal bar -->
+  <rect x="48" y="48" width="1104" height="56" rx="12" fill="#0b1220" stroke="#22304d" stroke-width="2"/>
+  <circle cx="78" cy="76" r="9" fill="#00d4ff"/>
+  <circle cx="108" cy="76" r="9" fill="#f59e0b"/>
+  <circle cx="138" cy="76" r="9" fill="#22c55e"/>
+  <text x="190" y="85" font-family="monospace" font-size="26" fill="#9fb0d0">analyst@kyrillos:~$</text>
+  <text x="1144" y="85" font-family="monospace" font-size="24" font-weight="bold" fill="#00d4ff" text-anchor="end">SOC OPERATIONS</text>
+  <!-- identity -->
+  <text x="72" y="172" font-family="monospace" font-size="24" font-weight="bold" fill="#38bdf8">BLUE TEAM  //  DEFENSIVE SECURITY</text>
+  <text x="72" y="262" font-family="sans-serif" font-size="76" font-weight="bold" fill="#eaf2ff">Kyrillos Kamal</text>
+  <rect x="74" y="292" width="330" height="6" fill="#00d4ff"/>
+  <text x="72" y="349" font-family="sans-serif" font-size="27" font-weight="bold" fill="#00d4ff">Blue Team  |  SOC Operations  |  Network Security</text>
+  <text x="72" y="394" font-family="sans-serif" font-size="28" fill="#eaf2ff">SOC Analyst Tier 1 — Log Analysis, Alert Triage</text>
+  <text x="72" y="432" font-family="sans-serif" font-size="28" fill="#eaf2ff">&amp; Incident Response</text>
+  <text x="72" y="474" font-family="sans-serif" font-size="24" fill="#9fb0d0">See the signal. Investigate the evidence.</text>
+  <text x="72" y="506" font-family="sans-serif" font-size="24" fill="#9fb0d0">Strengthen the defense.</text>
+  <text x="72" y="598" font-family="monospace" font-size="22" fill="#9fb0d0">kyriloskamal.github.io/KyrilosKamal   ·   Cairo, Egypt</text>
+  <!-- alert triage panel -->
+  <rect x="838" y="148" width="290" height="384" rx="16" fill="#0b1220" stroke="#22304d" stroke-width="2"/>
+  <text x="866" y="196" font-family="monospace" font-size="24" font-weight="bold" fill="#eaf2ff">ALERT TRIAGE</text>
+  <text x="866" y="230" font-family="monospace" font-size="20" fill="#9fb0d0">live queue — L1</text>
+  <g font-family="monospace" font-size="19" fill="#eaf2ff">
+    <rect x="862" y="252" width="242" height="52" rx="10" fill="#131e33" stroke="#22304d"/>
+    <circle cx="886" cy="278" r="8" fill="#22c55e"/><text x="906" y="285">4624  Logon</text><circle cx="1084" cy="278" r="8" fill="#22c55e"/>
+    <rect x="862" y="320" width="242" height="52" rx="10" fill="#131e33" stroke="#22304d"/>
+    <circle cx="886" cy="346" r="8" fill="#f59e0b"/><text x="906" y="353">Sigma  Match</text><circle cx="1084" cy="346" r="8" fill="#f59e0b"/>
+    <rect x="862" y="388" width="242" height="52" rx="10" fill="#131e33" stroke="#22304d"/>
+    <circle cx="886" cy="414" r="8" fill="#22c55e"/><text x="906" y="421">PCAP  Normal</text><circle cx="1084" cy="414" r="8" fill="#22c55e"/>
+    <rect x="862" y="456" width="242" height="52" rx="10" fill="#131e33" stroke="#22304d"/>
+    <circle cx="886" cy="482" r="8" fill="#38bdf8"/><text x="906" y="489">VLAN  Isolated</text><circle cx="1084" cy="482" r="8" fill="#38bdf8"/>
   </g>
-
-  <!-- Terminal window border -->
-  <rect x="60" y="60" width="1080" height="510" rx="12" fill="#0b1220" stroke="#22304d" stroke-width="2"/>
-
-  <!-- Terminal top bar -->
-  <rect x="60" y="60" width="1080" height="44" rx="12" fill="#131e33"/>
-  <rect x="60" y="90" width="1080" height="14" fill="#131e33"/>
-  <line x1="60" y1="104" x2="1140" y2="104" stroke="#22304d" stroke-width="1"/>
-
-  <!-- Terminal dots -->
-  <circle cx="90" cy="82" r="6" fill="#00d4ff"/>
-  <circle cx="112" cy="82" r="6" fill="#f59e0b"/>
-  <circle cx="134" cy="82" r="6" fill="#22c55e"/>
-
-  <!-- Terminal title -->
-  <text x="1140" y="87" font-family="monospace" font-size="14" fill="#9fb0d0" text-anchor="end">root@darknet: ~</text>
-
-  <!-- Terminal content -->
-  <text x="100" y="160" font-family="monospace" font-size="20" fill="#00d4ff" filter="url(#glow)">root@darknet:~# whoami</text>
-  <text x="100" y="195" font-family="monospace" font-size="20" fill="#9fb0d0">kyrillos_kamal // network security &amp; offensive security</text>
-
-  <text x="100" y="250" font-family="monospace" font-size="20" fill="#00d4ff" filter="url(#glow)">root@darknet:~# cat /etc/motd</text>
-
-  <!-- Main name -->
-  <text x="100" y="340" font-family="monospace" font-size="72" font-weight="bold" fill="url(#accentGrad)">Kyrillos Kamal</text>
-
-  <!-- Title line -->
-  <text x="100" y="400" font-family="monospace" font-size="26" fill="#eaf2ff">Network Security &amp; Offensive Security</text>
-
-  <!-- Stats line -->
-  <text x="100" y="460" font-family="monospace" font-size="20" fill="#00d4ff">► 4+ Years Experience</text>
-  <text x="420" y="460" font-family="monospace" font-size="20" fill="#00d4ff">► TryHackMe Profile</text>
-  <text x="760" y="460" font-family="monospace" font-size="20" fill="#00d4ff">► Network Infrastructure</text>
-
-  <!-- Bottom URL -->
-  <text x="100" y="530" font-family="monospace" font-size="18" fill="#9fb0d0">kyriloskamal.github.io/KyrilosKamal</text>
-
-  <!-- Bottom prompt -->
-  <text x="1140" y="530" font-family="monospace" font-size="20" fill="#00d4ff" text-anchor="end" filter="url(#glow)">█</text>
 </svg>
