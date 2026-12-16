@@ -627,43 +627,6 @@
       transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
     }
     .thm-profile-link:hover { background: rgba(0, 212, 255, 0.25); box-shadow: 0 0 20px var(--accent-glow); transform: translateY(-2px); }
-        .thm-stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 1rem;
-      max-width: 700px;
-      margin: 0 auto 2rem;
-    }
-    .thm-stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
-    }
-    .thm-stat .val {
-      font-family: 'Fira Code', monospace;
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-shadow: 0 0 8px var(--accent-glow);
-    }
-    .thm-stat .label { font-size: 0.75rem; color: var(--text-muted); }
-    .thm-badges-list {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 1rem;
-    }
-    .thm-badge-item {
-      font-family: 'Fira Code', monospace;
-      font-size: 0.7rem;
-      padding: 4px 10px;
-      background: var(--surface-light);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      color: var(--accent);
-    }
 
     #education { padding-top: 60px; }
     .edu-grid {
@@ -1485,7 +1448,6 @@
     }
     @media (max-width: 480px) {
       .hero-stats { grid-template-columns: repeat(2, 1fr); }
-      .thm-stats-grid { grid-template-columns: repeat(2, 1fr); }
       .cta-btn { flex: 1 1 auto; text-align: center; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
@@ -2809,89 +2771,6 @@ verifyNote: "Certificate ID: AB-MCXQ-MZN8-JJCC"
         }, 100);
       }
 
-      // Live TryHackMe stats: loaded in the visitor's browser on every page load.
-// Sources are tried in order: the TryHackMe public profile API directly,
-// a public CORS proxy (no account, used only because TryHackMe blocks
-// direct browser requests with its CORS policy), and finally the
-// stored snapshot (assets/thm-stats.json) as a fallback; the snapshot is refreshed daily by GitHub Actions.
-const THM_API_URL = 'https://tryhackme.com/api/v2/public-profile?username=Hackth3Path';
-const THM_CORS_PROXY_URL = 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(THM_API_URL);
-
-async function fetchThmJson(url, timeoutMs = 8000) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    const response = await fetch(url, {
-      method: 'GET',
-      cache: 'no-store',
-      headers: { 'Accept': 'application/json' },
-      signal: controller.signal
-    });
-    if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}`);
-    return await response.json();
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-
-function normalizeThmProfile(payload) {
-  const data = payload && payload.data ? payload.data : payload;
-  if (!data || data.username !== 'Hackth3Path') throw new Error('Invalid TryHackMe profile payload');
-  return data;
-}
-
-async function initTHMLiveStats() {
-        const container = document.getElementById('thm-live-stats');
-        const status = document.getElementById('thm-live-status');
-        if (!container || !status) return;
-
-        try {
-          let data = null;
-    let source = 'snapshot';
-    const sources = [];
-    sources.push(THM_API_URL);
-    sources.push(THM_CORS_PROXY_URL);    
-    for (const url of sources) {
-      try {
-        data = normalizeThmProfile(await fetchThmJson(url));
-        source = 'live';
-        break;
-      } catch (error) {
-        console.warn('TryHackMe live source unavailable:', url, error);
-      }
-    }
-    if (!data || !Number.isFinite(data.rank) || !Number.isFinite(data.topPercentage) || !Number.isFinite(data.level) || !Number.isFinite(data.completedRoomsNumber)) {
-      data = normalizeThmProfile(await fetchThmJson(`assets/thm-stats.json?ts=${Date.now()}`));
-      source = 'snapshot';
-    }
-            
-          
-          const values = {
-            'thm-rank': Number.isFinite(data.rank) ? `#${data.rank.toLocaleString()}` : 'Not published',
-            'thm-top': Number.isFinite(data.topPercentage) ? `Top ${data.topPercentage}%` : '—',
-            'thm-level': Number.isFinite(data.level) ? data.level.toLocaleString() : '—',
-            'thm-rooms': Number.isFinite(data.completedRoomsNumber) ? data.completedRoomsNumber.toLocaleString() : '—',
-        'thm-points': Number.isFinite(data.totalPoints) ? data.totalPoints.toLocaleString() : '—',
-        'thm-streak': Number.isFinite(data.streak) ? String(data.streak) : '—',
-        'thm-league': data.leagueTier ? data.leagueTier.charAt(0).toUpperCase() + data.leagueTier.slice(1) : '—',
-          };
-          Object.entries(values).forEach(([id, value]) => {
-            const element = document.getElementById(id);
-            if (element) element.textContent = value;
-          });
-
-          status.textContent = source === 'live'
-      ? 'Live from TryHackMe — loaded on this visit.'
-      : 'Live refresh unavailable — showing last known TryHackMe stats, verified 2 December 2026.';
-          
-          container.setAttribute('aria-busy', 'false');
-        } catch (error) {
-          status.textContent = 'TryHackMe statistics could not be refreshed — showing last known stats, verified 2 December 2026. Visit the official profile for current information.';
-          container.setAttribute('aria-busy', 'false');
-          console.error('Could not load TryHackMe statistics:', error);
-        }
-      }
-
       function initMobileNav() {
         const toggle = document.getElementById('nav-toggle');
         const menu = document.getElementById('nav-menu');
@@ -2928,7 +2807,6 @@ async function initTHMLiveStats() {
 
       initMobileNav();
       initHeroVideo();
-      initTHMLiveStats();
       initBootSequence();
       window.setTimeout(() => {
         const loader = document.getElementById('loader');
