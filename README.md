@@ -40,10 +40,10 @@ Assistant IT Manager – IT Security with a background in network security, fire
 
 ## TryHackMe
 
-[Hackth3Path on TryHackMe](https://tryhackme.com/p/Hackth3Path)
+[![TryHackMe stats](assets/thm_badge.svg)](https://tryhackme.com/p/Hackth3Path)
 
-- Rank #57,881 · Top 2% · Level 11 · 162 rooms completed · 16,083 points · 22 badges · Best streak: 45 · Silver league
-- *Stats as of 2 Dec 2026.*
+- Top 2% · 0xC Guru · 183 rooms completed · 22 badges · Best streak: 45 days · Platinum league (highest)
+- *Stats verified from the public profile on 16 Dec 2026; badge refreshes via `scripts_update_thm_badge.py`.*
 - **SOC Level 1 path:** In progress
 - **Jr Penetration Tester path:** In preparation
 
